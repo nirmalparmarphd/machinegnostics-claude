@@ -117,6 +117,8 @@ def audit(x, label, out):
     ax.set_xticklabels(["classical 95% CI", "gnostic pair (shared Z0)"], fontsize=9)
     ax.set_ylabel("TR (K/W)")
     ax.set_title("Error-bar comparison: each pair on one position (custom plot)")
+    ax.grid(True, axis="y", color="#B7D9D3", lw=0.6, alpha=0.8)
+    ax.set_axisbelow(True)
     ax.legend(fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2, frameon=False)
     fig.savefig(out / f"errorbar_{tag}.png", dpi=150)
     plt.close("all")

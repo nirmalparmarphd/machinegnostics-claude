@@ -55,7 +55,10 @@ Write the value of each bound and of Z0 in the legend, as the library does.
 
 ## Error-bar comparison (EDA)
 
-Whenever an error bar or interval is computed for a column or feature, plot the error-bar comparison with it. It shows the uncertainty of the data at a glance.
+The error-bar comparison is a standard EDA plot. Make one for every numeric column or feature analysed in the EDA, not only when an interval is computed. It shows the uncertainty of the data at a glance.
+
+- Draw a light grid on the value axis so the bar ends can be read.
+- Put the classical 95% confidence interval of the mean on the left and the gnostic pair on the right, each at one position.
 
 - **Small data:** show both lenses in one plot. The classical side is the 95% confidence interval of the mean only, in one column; the gnostic pair sits in another column. Draw each gnostic pair together, at one position, centred on the same Z0, with the tolerance interval nested inside the typical data interval. Label each bar with what it measures.
 - **Large data:** show the classical intervals. Add the gnostic pair when the user asks for it or when the comparison matters for the decision.
