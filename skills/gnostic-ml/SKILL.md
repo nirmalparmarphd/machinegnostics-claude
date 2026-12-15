@@ -19,6 +19,8 @@ Fit the gnostic model and the standard model on the same training readings. Scor
 2. Fit the gnostic model from `machinegnostics.models` on the same training readings. Use `LinearRegressor` or `PolynomialRegressor` for regression, `LogisticRegressor` or `MulticlassClassifier` for classification.
 3. Score both on the test readings. For regression, report R² and error. For classification, report accuracy and the confusion matrix.
 4. Read the gnostic weights for the training readings. Name the three readings with the lowest weight and the three with the highest.
+   - **Regressors:** read `model.weights`. These carry all rounds, as the book describes.
+   - **Classifiers:** follow the book (Chapter 14.2). The weights are the latest round's normalised weights only. The installed library may not store these yet. Until the library fix is released, do not read them from `model.weights`. Instead, state in the report that the classifier weights are unavailable in this library version, and give the reason. Never report the starting values of ones as weights.
 5. Run `gnostic-comparison` on the two fits. Apply the agreement tolerance agreed before fitting.
 6. Run `gnostic-plots`. Use the fit-with-residuals plot for regression and the decision-boundary plot for classification.
 7. Hand the results to `gnostic-report`. The test-set scores are the numbers reported. Never report a score from training readings as the result.

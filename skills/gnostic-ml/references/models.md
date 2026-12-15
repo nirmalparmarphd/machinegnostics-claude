@@ -25,7 +25,8 @@ Notes:
 6. **Sample outcome.** The standard boundary turns to cut through class 1. The gnostic boundary stays between the classes.
 
 Notes:
-- **Weights in the classifier are not stored (checked at the 0.0.8 tag).** In the logistic classifier, each iteration computes the new weights from the stored weights, but never saves them back. The normalising line is commented out, and the stored weights are copied unchanged. After `fit()`, `model.weights` may still hold the starting values of ones, and the report must not use them as the gnostic weights for a classifier. Use the per-iteration values from the history instead, and confirm this against the installed version before use.
+- **Book logic is the specification for classifiers.** Each round, a reading's weight is the latest round's normalised gnostic factor. Earlier rounds are not carried forward (Chapter 14.2).
+- **The installed library may not store classifier weights yet.** In version 0.0.8 the classifiers compute each round's weights but do not save them, so `model.weights` can keep its starting values of ones. A fix exists as a patch that stores the latest round's weights. Until the library ships that fix, the plugin reports classifier weights as unavailable, and gives the reason in the report.
 - **Regressors store their weights.** The regressor multiplies the stored weights by each new factor and then normalises them, so the final weights carry all iterations.
 - **Book and source.** Chapter 14.2 describes the classifier as using only the current iteration's factor. In this source, the classifier does not store weights at all, so that description cannot be checked from `model.weights`. Resolve this with the library author before the report describes the classifier's weights.
 - Always score on readings the model has not seen.
