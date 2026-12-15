@@ -38,3 +38,11 @@ Each entry gives a plain meaning and the library entry point. Confirm names agai
 - Which dataset are you working with, and how many readings does it have?
 - Do you suspect outliers, or readings from more than one process?
 - Do you need the theory for a report, a teaching note, or a decision?
+
+## Intervals and uncertainty (user guidance)
+
+- **Z0** is the gnostic mean. It is estimated deterministically from the probability model, so it has no confidence interval of its own.
+- **Z0 tolerance interval** (`Z0L` to `Z0U`): the sensitivity of the centre. For repeated experiments it is used as the uncertainty of the centre, in the same role a confidence interval plays for instrument uncertainty. The library states no probability level for it, so do not describe it as a 95% or 100% probability interval.
+- **Typical data interval** (`ZL` to `ZU`): the range the readings occupy. Report the observed count of readings inside it.
+- The pair always shares Z0 and nests: ZL < Z0L < Z0 < Z0U < ZU.
+- The classical counterpart of the uncertainty is the 95% confidence interval of the mean. Show it beside the gnostic pair.
