@@ -20,7 +20,7 @@ Run them in this order. A model's bounds depend on these verdicts, so do not rea
 1. Confirm the process filter from the intake stage. Run the audit only on the filtered group.
 2. Fit a global distribution function (`EGDF`) to the group.
 3. **Homogeneity.** Run `DataHomogeneity` on the fitted `EGDF`. Read `is_homogeneous` and `num_maxima`. Re-run at a finer scale parameter (0.05) and report both verdicts with the scale parameter stated.
-4. If the group is not homogeneous, stop. Report the split and ask the user how to group the readings. Do not continue to scedasticity on mixed data.
+4. Not homogeneous is not a stop by itself. Run the scedasticity test (step 5) and apply the decision table below.
 5. **Scedasticity.** Fit a local distribution function (`ELDF`, with a variable scale parameter) and run `DataScedasticity`. Read the `scedasticity` result. Compare spread across levels of the measurement, not across processes. Choose the levels before looking at the results.
 6. **Outlier groups.** Run `DataMembership` on the `EGDF`. Always list the flagged readings by index, value and weight in the report. Keep every reading.
 7. **Shape review.** Fit `ELDF` with a variable scale parameter (`varS=True`) and read its density. List each peak and each valley, with the value where it sits and how deep it is. Note where the scale parameter changes most. Report these as observations, and turn anything the analyst cannot explain into a follow-up question for the user (see the manager's Stage 4b).
@@ -29,6 +29,20 @@ Run them in this order. A model's bounds depend on these verdicts, so do not rea
    - Give each plot a short plain-language reading guide written for someone new to the theory: what the axes mean, what to look for, and what this result means for the data.
    - When a flagged reading changes a verdict, show it in its own highlighted block with the reason it matters.
 10. Write the audit section of the report with `gnostic-report`.
+
+## Decision table: EGDF homogeneity and ELDF scedasticity
+
+| EGDF (homogeneity) | ELDF (scedasticity) | Action |
+|---|---|---|
+| Homogeneous | Homoscedastic | Model with the standard settings |
+| Homogeneous | Heteroscedastic | Proceed with homoscedastic settings (one constant scale), and report the heteroscedastic verdict as a finding |
+| Not homogeneous | Heteroscedastic | Extract the main data cluster and repeat the audit on it. Repeat until a homogeneous main cluster is found, for at most 5 rounds. Show the user every round: the cluster found, its size, and the verdicts |
+| Not homogeneous | Homoscedastic | Not yet set by the user. Ask the user before choosing a split |
+
+Rules for the cluster loop:
+- Each round uses only the readings of the main cluster from the round before. Record the readings removed at each round and the reason.
+- Stop as soon as a round is homogeneous. If no round is homogeneous after 5 rounds, stop and report the rounds to the user; do not continue.
+- No reading is removed without the user's written decision. Show the user the cluster and ask for confirmation before each round. A cluster removed without that confirmation is not valid.
 
 ## Verdict actions
 
