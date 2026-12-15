@@ -25,7 +25,9 @@ Notes:
 6. **Sample outcome.** The standard boundary turns to cut through class 1. The gnostic boundary stays between the classes.
 
 Notes:
-- **Discrepancy to resolve.** The book (Chapter 14.2) says that in version 0.0.8 the classifiers apply only the current iteration's weight, while the regressors multiply over all iterations. The source in the repo, at the 0.0.8 version tag, multiplies the previous weights in both the regressor and the logistic classifier. Do not describe the difference between the two families in a report until this is resolved with the library author. Record the installed version and state that the behaviour was checked against the source.
+- **Weights in the classifier are not stored (checked at the 0.0.8 tag).** In the logistic classifier, each iteration computes the new weights from the stored weights, but never saves them back. The normalising line is commented out, and the stored weights are copied unchanged. After `fit()`, `model.weights` may still hold the starting values of ones, and the report must not use them as the gnostic weights for a classifier. Use the per-iteration values from the history instead, and confirm this against the installed version before use.
+- **Regressors store their weights.** The regressor multiplies the stored weights by each new factor and then normalises them, so the final weights carry all iterations.
+- **Book and source.** Chapter 14.2 describes the classifier as using only the current iteration's factor. In this source, the classifier does not store weights at all, so that description cannot be checked from `model.weights`. Resolve this with the library author before the report describes the classifier's weights.
 - Always score on readings the model has not seen.
 
 ## Metrics to report
