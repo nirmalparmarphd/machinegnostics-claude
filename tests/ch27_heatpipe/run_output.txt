@@ -1,0 +1,12 @@
+machinegnostics 0.0.8
+34,791 rows read
+12,649 distinct readings on columns ['TR[K/W]', 'Q[W]', 'Te_mean[K]', 'alpha']
+2,241 rows after Q[W] = 40
+89 rows after Te_mean[K] = 350
+14 rows after alpha = 0
+
+== TR[K/W]: 14 readings (minimum used: 5) ==
+homogeneous: True
+scedasticity: {'scedasticity': 'heteroscedastic', 'scale_parameter': array([0.4, 0.2, 0.2, 0.2, 0.2, 0.2, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,
+       0.1]), 'S_local': np.float64(1.0692817188567671), 'S_global': 1.758058391868158}
+membership bounds: 1.1392394996630235 1.1707605003369763
