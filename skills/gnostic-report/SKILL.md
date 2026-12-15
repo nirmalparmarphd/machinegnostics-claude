@@ -19,7 +19,7 @@ Every analysis ends with a report in this format, unless the user asks for anoth
 
 1. **Question.** One or two sentences: what the user wanted to know, and the data used.
 2. **Setup.** Library version, Python version, every parameter, the process filter, data size, and every preprocessing step. Include the minimum readings figure used and its source.
-3. **Plain-language summary.** Three to five sentences, written for a reader new to gnostic analysis.
+3. **What the gnostic lens says.** Three to five sentences, written for a reader new to gnostic analysis. Say whether the readings form one process, how the spread behaves, where the typical value (Z0) and the typical range sit, and what the user should decide next. Do not use a term before it is defined.
 4. **Data audit.** Homogeneity result with its scale parameter. Scedasticity plot and verdict, showing the plot only when the data is heteroscedastic. Flagged readings with index, value and weight, always. Any flagged reading that changes a verdict appears in a highlighted block with the reason it matters.
 5. **Gnostic perspective.** What the weights and distribution show about the structure of the data. For small data, include the paired gnostic interval analysis: a table with the Z0 tolerance interval and the typical data interval, each beside its classical 95% interval, and a sentence on where they agree or differ.
 6. **Model result,** if a model was fitted. Gnostic and classical metrics side by side.

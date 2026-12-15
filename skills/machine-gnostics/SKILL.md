@@ -62,6 +62,8 @@ Apply the verification tier from `references/intake-rules.md`. A separate verifi
 
 Run `gnostic-report`. It writes the verdict and the impact section, and carries the disclaimer. The default theme is light.
 
+Every analysis also ends with a plain-language summary in the chat, before the file is offered. It says in a few sentences what the gnostic lens is saying about the data: whether the readings form one process, how the spread behaves, where the typical value and the typical range sit, and what the user should decide next. Write it for someone new to gnostic analysis, and define each term the first time it appears.
+
 ## Rules
 
 - Every number in the output comes from a run. Never estimate and label it as computed.
