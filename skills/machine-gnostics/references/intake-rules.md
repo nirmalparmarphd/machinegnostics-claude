@@ -1,34 +1,50 @@
 # Intake rules
 
-## Small or big: a decision rule
+## Step A: Identify the process first
 
-A problem is **small** when either of these is true:
+Before any size test, find out what each reading describes. Many datasets pool several processes, production lines, sites or conditions. Judge size per process, not for the whole file.
 
-1. **Too few readings for the precision the decision needs.** Work out the number of readings needed for a 95 per cent confidence interval of the mean, with half-width equal to the margin you accept:
+1. Name the subject or process each reading belongs to. Ask the user if the column that identifies it is not obvious.
+2. Filter to the process the question is about. Record the filter.
+3. Run the size test on the filtered group. If the question covers several processes, run it on each group and report them separately.
+
+A file of 500,000 rows can hold 40 readings of one process. The process is the unit of decision, so the process is what gets classified.
+
+## Step B: Small or big, two checks
+
+A problem is **small** when either of these holds for the filtered group.
+
+1. **Statistical threshold.** Count the readings that a confidence interval of the mean needs, for the precision the decision requires:
 
    n = (1.96 × σ / margin)²
 
-   Here σ is the spread of the readings. Use the margin the user states. If the user states none, use a quarter of the spread (margin = σ/4), which needs about 62 readings. Ask the user to confirm the margin when the decision depends on it.
+   With margin = σ/10, this gives about 385 readings (the book's lab gives 385). With margin = σ/4, about 62 readings. Use the margin the user states. If none is stated, use σ/4 and ask the user to confirm when the decision depends on it.
 
-2. **One reading could change the answer.** Test this by removing each reading in turn and refitting, then checking whether the conclusion changes. Report the reading whose removal changes the conclusion most.
+   This check assumes the readings can be repeated under the same conditions. If they can't be repeated, the confidence-interval count does not apply.
 
-A problem is **big** when neither holds, so statistics alone can answer the question with the readings available.
+2. **Influence check.** Remove each reading in turn, refit, and see whether the conclusion changes. If one reading changes it, the problem is small regardless of the count.
 
-Size and small/big are different things. A file with 2,000,000 rows can still be a small-data problem if one reading decides the outcome.
+A problem is **big** when neither check flags it and the readings are repeatable.
 
-## Sandbox or local: a compute rule
+### Repeatable process readings
 
-This decides where the work runs, not whether the problem is small.
+The user has said a gnostic analysis can work with about four to five readings from one repeated process. The book's own early-signal figure is about ten readings (Chapter 3.8). Until these are reconciled, the plugin should state the minimum it used and cite its source in the report. Do not present a single minimum as a settled figure.
+
+## Step C: Sandbox or local
+
+This decides where the work runs. It does not decide small or big.
 
 - **Sandbox:** up to about 10,000 rows and 50 columns, and no deep learning.
 - **Local script:** larger files, or any deep learning work.
 
-Confirm the limits before relying on them. They can change with the environment.
+Check these limits against the environment before relying on them.
 
-## Verification tier
+## Step D: Verification tier
 
-- **Separate verifier:** run it when the data has fewer than 500 rows, or when the report goes to a decision-maker. The user can flag a report as decision-grade in the request.
-- **Report-level check:** for larger data, re-compute three to five key numbers from the raw data, and confirm every number in the report traces to a line of output.
+- **Separate verifier:** run it when the filtered group has fewer than 500 readings, or when the report goes to a decision-maker. The user can flag a report as decision-grade in the request.
+- **Report-level check:** for groups of 500 or more readings, re-compute three to five key numbers from the raw data, and confirm every number in the report traces to a line of output.
+
+The 500-reading threshold sits above the 385-reading statistical count, so the verifier runs at the point where the statistics are most likely to be reliable.
 
 ## Per-stage checks
 
@@ -36,3 +52,7 @@ Confirm the limits before relying on them. They can change with the environment.
 - A forecast keeps time order when it splits the data.
 - The test set is scored once, after every choice is final.
 - No reading is removed without the user's written choice.
+
+## Practical note for the report
+
+Real projects often need more readings than the lab examples. Confirm the precision target with the people who own the decision before relying on the minimum shown here.
