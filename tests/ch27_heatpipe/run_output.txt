@@ -12,4 +12,5 @@ constant-scale ELDF (varS = False): S_local 1.069
 bounds of normality (EGDF): 1.125004229010903 1.1850568605485559
 Z0 tolerance interval: 1.1568 to 1.1589 | Z0: 1.158
 typical data interval: 1.1492 to 1.1652
+pair ordering ZL < Z0L < Z0 < Z0U < ZU: True
 classical 95% CI of the mean: 1.1516 to 1.1613

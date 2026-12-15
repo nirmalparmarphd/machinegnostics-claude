@@ -91,6 +91,11 @@ def audit(x, label, out):
     iv = ia.results()
     print("Z0 tolerance interval:", round(float(iv["Z0L"]), 4), "to", round(float(iv["Z0U"]), 4), "| Z0:", round(float(iv["Z0"]), 4))
     print("typical data interval:", round(float(iv["ZL"]), 4), "to", round(float(iv["ZU"]), 4))
+    order_ok = float(iv["ZL"]) < float(iv["Z0L"]) < float(iv["Z0"]) < float(iv["Z0U"]) < float(iv["ZU"])
+    print("pair ordering ZL < Z0L < Z0 < Z0U < ZU:", order_ok)
+    if not order_ok:
+        print("STOP: interval ordering fails; check the fit before reading the intervals")
+
     m_, s_ = float(np.mean(x)), float(np.std(x, ddof=1))
     t_ = stats.t.ppf(0.975, len(x) - 1)
     h_ = t_ * s_ / np.sqrt(len(x))
