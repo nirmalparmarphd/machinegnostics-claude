@@ -33,13 +33,22 @@ Fix units, types and duplicates. Keep every other reading. A reading that is inc
 
 Run the `gnostic-audit` skill for distributions, homogeneity and bounds. Run statistical exploration alongside it, so both lenses are on record. Use `gnostic-plots` for every figure.
 
+## Stage 4b: Analyst review and follow-up questions
+
+After exploration, read the shape of the local distribution (ELDF with variable scale). Note each peak, each valley, and where the spread changes. Interpret them with the subject knowledge the user has given, and write each reading as a candidate explanation, not a conclusion.
+
+Where an observation needs domain knowledge to explain, create a follow-up question card before modelling. Ask about the process, the conditions, or what a peak or valley would mean in practice. Do not start modelling until the card is answered, or the user says to proceed without it. Record the answers in the report.
+
 ## Stage 5: Split, when models are involved
 
 Hold back a test set before any modelling choice. Split the rest into training and validation. Keep time order for forecasts. Never use the test set to choose a setting.
 
 ## Stage 6: Model, when asked
 
-Run `gnostic-ml` for the gnostic model and the statistical model on the same split. Use `gnostic-comparison` to set them side by side. For deep learning, generate code for the user to run locally. Do not train large networks in the sandbox.
+Run `gnostic-ml` for the gnostic model and the statistical model on the same split. Use `gnostic-comparison` to set them side by side. For deep learning, check the access first.
+
+- **No local access:** write the code for the user to run on their machine. Do not train networks in the sandbox.
+- **Local access granted:** ask for permission to install PyTorch on the user's machine. Once approved, install it, then write the code and run it locally. Report the results and the PyTorch version.
 
 ## Stage 7: Test once
 
@@ -59,3 +68,4 @@ Run `gnostic-report`. It writes the verdict and the impact section, and carries 
 - Record the library version and every parameter. The report needs them to be reproducible.
 - Treat the gnostic result as a second lens beside statistics, never as a replacement.
 - Deep learning, MLflow deployment and monitoring are outside version 0.1. Say so when asked.
+- Installing PyTorch or any other large package needs the user's permission first, every time.
