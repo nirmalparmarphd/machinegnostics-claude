@@ -22,9 +22,11 @@ Run them in this order. A model's bounds depend on these verdicts, so do not rea
 3. **Homogeneity.** Run `DataHomogeneity` on the fitted `EGDF`. Read `is_homogeneous` and `num_maxima`. Re-run at a finer scale parameter (0.05) and report both verdicts with the scale parameter stated.
 4. If the group is not homogeneous, stop. Report the split and ask the user how to group the readings. Do not continue to scedasticity on mixed data.
 5. **Scedasticity.** Fit a local distribution function (`ELDF`, with a variable scale parameter) and run `DataScedasticity`. Read the `scedasticity` result. Compare spread across levels of the measurement, not across processes. Choose the levels before looking at the results.
-6. **Outlier groups.** Run `DataMembership` on the `EGDF`. List the flagged readings by index and value, and report their weights. Keep every reading.
+6. **Outlier groups.** Run `DataMembership` on the `EGDF`. Always list the flagged readings by index, value and weight in the report. Keep every reading.
 7. **Bounds.** Once the checks pass, report the lower and upper bounds of normality from the `EGDF`.
-8. Plot with `gnostic-plots`: the density (for homogeneity), the spread across levels (for scedasticity), and the flagged readings.
+8. Plot with `gnostic-plots`. Always show the density (for homogeneity) and the flagged readings. Show the spread-across-levels plot (for scedasticity) only when the verdict is heteroscedastic; the verdict text still appears for homoscedastic data.
+   - Give each plot a short plain-language reading guide written for someone new to the theory: what the axes mean, what to look for, and what this result means for the data.
+   - When a flagged reading changes a verdict, show it in its own highlighted block with the reason it matters.
 9. Write the audit section of the report with `gnostic-report`.
 
 ## Verdict actions

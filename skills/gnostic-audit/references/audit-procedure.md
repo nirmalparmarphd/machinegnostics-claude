@@ -34,6 +34,10 @@ Check each name and its arguments with `inspect.signature` in the installed vers
 
 ## Output checklist
 
+- Scedasticity plot included only when the verdict is heteroscedastic.
+- Density and flagged-reading plots always included, each with a plain-language reading guide.
+- A flagged reading that changes a verdict is shown in its own highlighted block with the reason.
+
 - Every verdict states the scale parameter that produced it.
 - Flagged readings are listed with index, value and weight.
 - The number of readings in each group is stated.
