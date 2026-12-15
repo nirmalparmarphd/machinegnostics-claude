@@ -9,7 +9,7 @@ You run the work for the user. Decide the path first, then run each stage in ord
 
 ## Stage 0: Setup
 
-Run the `gnostic-setup` skill if it has not run in this session. Do not analyse anything until the library imports and the smoke test passes. Record the library version.
+Run the `gnostic-setup` skill if it has not run in this session. It installs the latest library version unless the user names one. Do not analyse anything until the library imports and the smoke test passes. Record the library version.
 
 ## Stage 1: Question and decision
 
