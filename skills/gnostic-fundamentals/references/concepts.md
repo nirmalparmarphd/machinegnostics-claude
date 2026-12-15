@@ -15,13 +15,15 @@ Each entry gives a plain meaning and the library entry point. Confirm names agai
 | Homogeneity | Whether the density has one peak, meaning one process | `magcal.gdf.homogeneity.DataHomogeneity` |
 | Scedasticity | Whether the spread stays the same across the range | `magcal.gdf.scedasticity.DataScedasticity` |
 | Bounds of normality | The limits set by the readings' own structure | derived from the fitted EGDF |
-| Scale parameter S | Sets the resolution of the weights; lies between 0 and 2 | fitted with the function, reported with the result |
+| Local scale parameter S_local | Sets how sharply the weights fall; lies between 0 and 2. Used by ELDF, QLDF and the gnostic weights | fitted with ELDF or QLDF, reported with the result |
+| Global scale parameter S_global | The scale for the whole sample, reported by EGDF and QGDF. Quote it with its own function, never with S_local | reported by EGDF |
 | Residual entropy | A measure of how much structure is still unexplained, used to stop the fit | reported in the model's history |
 
 ## Theory notes
 
 - The gnostic characteristics come in two families. Estimating characteristics are bounded and describe how well a reading fits. Quantifying characteristics are unbounded and describe how much a reading departs from the fit. Use this only when the user asks for the mathematics.
-- The scale parameter's useful range is between 0 and 2. Values outside it are not meaningful for the library's measures.
+- The local scale S_local lies between 0 and 2. It drives the weights of ELDF and QLDF. Flag any value outside that range in a report.
+- S_global belongs to EGDF and QGDF. Compare scale parameters only within the same kind of function.
 - A fitted distribution function can be plotted and compared with a classical fit.
 
 ## Sources for the explanation
