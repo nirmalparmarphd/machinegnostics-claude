@@ -35,6 +35,7 @@ MIN_READINGS = <MIN_READINGS>  # from the report's setup section
 
 def audit(x, label, out):
     """Run the gnostic audit on one group of readings and save its plots."""
+    tag = re.sub(r"[^A-Za-z0-9_-]+", "_", str(label)).strip("_")
     print(f"\n== {label}: {len(x)} readings (minimum used: {MIN_READINGS}) ==")
     if len(x) < MIN_READINGS:
         print("skipped: fewer readings than the minimum set in the report")
@@ -46,19 +47,33 @@ def audit(x, label, out):
 
     homo = DataHomogeneity(gdf=egdf, verbose=False, flush=False)
     homo.fit(plot=False)
-    print("homogeneous:", homo.is_homogeneous)
+    peaks = len(homo.picks)
+    print("homogeneous:", homo.is_homogeneous, "| density peaks:", peaks)
+    if bool(homo.is_homogeneous) != (peaks == 1):
+        print("WARNING: homogeneity verdict and peak count disagree; check before release")
 
     eldf = ELDF(varS=True, verbose=False, flush=False)
     eldf.fit(x)
     scd = DataScedasticity(gdf=eldf, verbose=False)
     scd.fit()
-    print("scedasticity:", scd.results())
+    verdict = scd.results()
+    print("scedasticity:", verdict["scedasticity"],
+          "| S_local:", round(float(verdict["S_local"]), 3),
+          "| S_global:", round(float(verdict["S_global"]), 3))
+    if "heteroscedastic" in str(verdict["scedasticity"]).lower():
+        # custom plot (not a library plot): the scale across the readings
+        fig, ax = plt.subplots(figsize=(8, 4.5))
+        ax.plot(eldf.data, verdict["scale_parameter"], "o-")
+        ax.set_xlabel("reading")
+        ax.set_ylabel("scale parameter")
+        ax.set_title("Scale across the readings (custom plot)")
+        fig.savefig(out / f"scedasticity_{tag}.png", dpi=150)
+        plt.close("all")
 
     mem = DataMembership(gdf=egdf, verbose=False)
     lb, ub = mem.fit()
     print("membership bounds:", lb, ub)
 
-    tag = re.sub(r"[^A-Za-z0-9_-]+", "_", str(label)).strip("_")
     egdf.plot()
     plt.savefig(out / f"egdf_{tag}.png", dpi=150)
     plt.close("all")
