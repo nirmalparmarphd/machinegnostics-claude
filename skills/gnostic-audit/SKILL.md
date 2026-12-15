@@ -19,7 +19,7 @@ Run them in this order. A model's bounds depend on these verdicts, so do not rea
 
 1. Confirm the process filter from the intake stage. Run the audit only on the filtered group.
 2. Fit a global distribution function (`EGDF`) to the group.
-3. **Homogeneity.** Run `DataHomogeneity` on the fitted `EGDF`. Read `is_homogeneous` and `num_maxima`. Re-run at a finer scale parameter (0.05) and report both verdicts with the scale parameter stated.
+3. **Homogeneity.** Run `DataHomogeneity` on the fitted `EGDF`. Read `is_homogeneous` and `num_maxima`. Use `S='auto'` for the primary verdict. Then re-run at fixed scale values across the practical range, 0.1 to 2, and report whether the verdict holds at each. If the verdict changes across the range, it is scale-dependent: report it and ask the user before deciding.
 4. Not homogeneous is not a stop by itself. Run the scedasticity test (step 5) and apply the decision table below.
 5. **Scedasticity.** Fit a local distribution function (`ELDF`, with a variable scale parameter) and run `DataScedasticity`. Read the `scedasticity` result. Compare spread across levels of the measurement, not across processes. Choose the levels before looking at the results.
 6. **Outlier groups.** Run `DataMembership` on the `EGDF`. Always list the flagged readings by index, value and weight in the report. Keep every reading.
@@ -51,6 +51,8 @@ Run them in this order. A model's bounds depend on these verdicts, so do not rea
 | Not homogeneous | Homoscedastic | Not yet set by the user. Ask the user before choosing a split |
 
 Rules for the cluster loop:
+- Test result (library 0.0.8, pooled 40 W, 350 K group across all angles, 89 readings, at scale 0.1): the loop did not converge in 5 rounds. It removed readings every round (89, 48, 25, 13, 8) and never reached a homogeneous cluster. Do not run it silently. After each round, show the user the cluster and the readings removed, and ask before the next round. If a round removes more than half of the readings, stop and ask the user how to group the data instead.
+- `varS=True` requires `S='auto'` in the library, so the variable-scale verdict is always taken at the automatic scale.
 - Each round uses only the readings of the main cluster from the round before. Record the readings removed at each round and the reason.
 - Stop as soon as a round is homogeneous. If no round is homogeneous after 5 rounds, stop and report the rounds to the user; do not continue.
 - No reading is removed without the user's written decision. Show the user the cluster and ask for confirmation before each round. A cluster removed without that confirmation is not valid.

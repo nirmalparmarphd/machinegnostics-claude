@@ -44,7 +44,7 @@ def audit(x, label, out):
         return
 
     # flush=False keeps the fidelity and relevance values the analysis needs.
-    egdf = EGDF(verbose=False, flush=False)
+    egdf = EGDF(S="auto", verbose=False, flush=False)
     egdf.fit(x)
 
     homo = DataHomogeneity(gdf=egdf, verbose=False, flush=False)
@@ -54,7 +54,7 @@ def audit(x, label, out):
     if bool(homo.is_homogeneous) != (peaks == 1):
         print("WARNING: homogeneity verdict and peak count disagree; check before release")
 
-    eldf = ELDF(varS=True, verbose=False, flush=False)
+    eldf = ELDF(S="auto", varS=True, verbose=False, flush=False)
     eldf.fit(x)
     scd = DataScedasticity(gdf=eldf, verbose=False)
     scd.fit()
@@ -86,7 +86,7 @@ def audit(x, label, out):
     print("bounds of normality (EGDF):", egdf.LB, egdf.UB)
 
     # paired gnostic intervals (audit step 8b): Z0 tolerance interval and typical data interval
-    ia = IntervalAnalysis(verbose=False, flush=False)
+    ia = IntervalAnalysis(S="auto", verbose=False, flush=False)
     ia.fit(x)
     iv = ia.results()
     print("Z0 tolerance interval:", round(float(iv["Z0L"]), 4), "to", round(float(iv["Z0U"]), 4), "| Z0:", round(float(iv["Z0"]), 4))
