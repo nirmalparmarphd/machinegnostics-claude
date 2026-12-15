@@ -8,6 +8,7 @@ machinegnostics 0.0.8
 == TR[K/W]: 14 readings (minimum used: 5) ==
 homogeneous: True | density peaks: 1
 scedasticity: heteroscedastic | S_local: 1.069 | S_global: 1.758
+constant-scale ELDF (varS = False): S_local 1.069
 bounds of normality (EGDF): 1.125004229010903 1.1850568605485559
 Z0 tolerance interval: 1.1568 to 1.1589 | Z0: 1.158
 typical data interval: 1.1492 to 1.1652
