@@ -10,9 +10,23 @@ Before any size test, find out what each reading describes. Many datasets pool s
 
 A file of 500,000 rows can hold 40 readings of one process. The process is the unit of decision, so the process is what gets classified.
 
-## Step A0: Question card on upload
+## Step A0: Data context card on every upload
 
-Whenever an uploaded file holds data from several processes, or its columns are not self-explanatory, create a question card before writing any analysis code. The card asks the user what each column means and how the data was produced. The answers decide which code is written and how it is written.
+On every upload, before writing any analysis code, create a data context card. This is required even for simple files, because the same numbers can mean different things depending on what produced them. The answers decide which code is written and how.
+
+Ask about:
+
+1. **Subject.** What is the data about, and what decision will it support?
+2. **How it was produced.** Was it measured in a repeated experiment, recorded from a live process, collected by survey, or assembled from several sources?
+3. **Columns.** What does each column measure, and in what unit?
+4. **Process.** Which column or value identifies the process, line, site or condition each reading came from?
+5. **Scope.** Which process or subset does the question concern?
+
+If the user has already given any of these in the request, skip that item. Do not ask the same thing twice.
+
+The card has at most four questions, so split it into a second card when needed.
+
+Do not write analysis code for a column whose meaning is still unknown.
 
 Use the AskUserQuestion tool. Group the questions into one card of up to four questions, and ask the rest in a follow-up card. Each question should cover one of these:
 
