@@ -2,6 +2,16 @@
 
 ## Step A: Identify the process first
 
+## Mixed conditions: ask before pooling
+
+When a file holds many distinct conditions together (for example many products, lines, sites, operating ranges or test setups that all sit in one table), do not pool them and do not pick one silently. Stop and ask the user a clarification card first:
+
+- Which conditions the question covers, and whether each one is analysed on its own.
+- Which columns identify a condition, and which combinations the user wants to see.
+- Whether to analyse one condition as an end-to-end test, or all of them.
+
+Only proceed when the user has answered. Record the answers in the report's setup section.
+
 Before any size test, find out what each reading describes. Many datasets pool several processes, production lines, sites or conditions. Judge size per process, not for the whole file.
 
 1. Name the subject or process each reading belongs to. Ask the user if the column that identifies it is not obvious.

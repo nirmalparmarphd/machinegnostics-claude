@@ -47,7 +47,12 @@ Every analysis ends with a report in this format, unless the user asks for anoth
 
 ## Delivery
 
-1. Create the report as a Docs artifact, unless the user names another format.
+1. Choose the output format:
+   - No format named: create the report as a Docs artifact. It can be exported to Word, PDF or Google Docs.
+   - The user names a format: deliver that format. Supported: Docs (editable), PDF (fixed layout for printing or sending), and HTML dashboard (interactive, with the plots and tables).
+   - The user asks to convert an existing report to another format: convert it and keep the same numbers and structure.
+   - Light theme by default, always. Use the dark theme only when the user asks for it.
+   - If the format is not clear and it changes the work (for example, a dashboard needs more time), ask the user in a question card before building.
 2. Generate a separate Python script, `analysis_<name>.py`, from `references/script-template.py`. It reproduces every number and plot in the report, so a user can copy it and run it locally.
 3. Fill in the placeholders: library version, process filter, scale parameters, minimum readings, and the value column. Remove any branch the analysis does not use.
 4. Run the script in the sandbox before delivery, on the same data. Its printed results must match the report. If they do not, fix the script or the report and run again.
