@@ -1,0 +1,50 @@
+---
+name: gnostic-report
+description: Use this skill to write the result of any Machine Gnostics analysis as a report, and whenever the user asks for a report, summary, write-up or results document. This is the default output for the plugin, in a gnostic theme with a plain-language reading guide and a scope note.
+---
+
+# Gnostic report
+
+Every analysis ends with a report in this format, unless the user asks for another. Use the same structure each time, so results from different datasets can be compared.
+
+## Theme
+
+- Light theme by default. Switch to dark only when the user asks for it in their request.
+- Primary colour: teal `#009688`. Accent: cyan `#00BCD4`. Highlight for flagged readings: gold `#F3B53A`. Headings: deep teal `#144C62`.
+- Heading font: Space Grotesk. Body font: system sans-serif.
+- Use the logo at the top of the report. The logo file is `docs/images/logo-square.svg` in the library repo. Confirm with the owner before bundling it in the plugin.
+- See `references/theme.md` for the full palette and the dark-theme values.
+
+## Report structure
+
+1. **Question.** One or two sentences: what the user wanted to know, and the data used.
+2. **Setup.** Library version, Python version, every parameter, the process filter, data size, and every preprocessing step. Include the minimum readings figure used and its source.
+3. **Plain-language summary.** Three to five sentences, written for a reader new to gnostic analysis.
+4. **Data audit.** Homogeneity result with its scale parameter. Scedasticity plot and verdict, showing the plot only when the data is heteroscedastic. Flagged readings with index, value and weight, always. Any flagged reading that changes a verdict appears in a highlighted block with the reason it matters.
+5. **Gnostic perspective.** What the weights and distribution show about the structure of the data.
+6. **Model result,** if a model was fitted. Gnostic and classical metrics side by side.
+7. **Classical comparison.** Where the two views agree and where they differ, and why. Use `gnostic-comparison`.
+8. **Plots.** Each plot with a plain-language reading guide: what the axes mean, what to look for, and what it means here.
+9. **Verdict.** The answer to the question, stated plainly, with the confidence the data supports.
+10. **Impact.** What the verdict could change in the process, decision or product, written for a subject matter expert.
+11. **Limitations.** Small samples, assumptions still present, and anything the library did not compute.
+12. **Next step.** One concrete suggestion.
+13. **Scope of this analysis.** The disclaimer below. It appears on every report.
+
+## Scope note (required, last section)
+
+> **Scope of this analysis.** This plugin performs the analysis only. It computes gnostic and statistical results from the data you supplied, using the library version and parameters stated above. What these results mean for your process, product or decision is for a subject matter expert to judge. The plugin does not replace domain expertise or professional review, particularly in medicine, engineering, finance and other regulated fields.
+
+## Writing rules
+
+- Lead with the answer in the first paragraph.
+- Use plain language. Define every gnostic term the first time it appears.
+- Every number comes from a run. Never estimate a number and label it as computed.
+- Keep numbers to a precision the data supports.
+- Put reproduction code in an appendix, not in the body.
+- Title the document as a gnostic-format report.
+- Include a short note that real projects often need more readings than the lab examples, and that the precision target should be confirmed with the people who own the decision.
+
+## Delivery
+
+Create a Docs artifact unless the user names another format. Include every plot referenced in the report.
