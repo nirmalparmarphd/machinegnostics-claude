@@ -25,7 +25,7 @@ Notes:
 6. **Sample outcome.** The standard boundary turns to cut through class 1. The gnostic boundary stays between the classes.
 
 Notes:
-- In the library version the book uses (0.0.8), the classifiers apply the weight of the current iteration only, rather than the product over all iterations that the regressors use. Check the installed version before describing this in a report.
+- **Discrepancy to resolve.** The book (Chapter 14.2) says that in version 0.0.8 the classifiers apply only the current iteration's weight, while the regressors multiply over all iterations. The source in the repo, at the 0.0.8 version tag, multiplies the previous weights in both the regressor and the logistic classifier. Do not describe the difference between the two families in a report until this is resolved with the library author. Record the installed version and state that the behaviour was checked against the source.
 - Always score on readings the model has not seen.
 
 ## Metrics to report
