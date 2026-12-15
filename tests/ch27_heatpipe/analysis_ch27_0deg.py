@@ -22,10 +22,12 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # used only to save the library's figures
+import numpy as np
 import pandas as pd
+from scipy import stats
 
 import machinegnostics
-from machinegnostics.magcal import EGDF, ELDF
+from machinegnostics.magcal import EGDF, ELDF, IntervalAnalysis
 from machinegnostics.magcal.gdf.homogeneity import DataHomogeneity
 from machinegnostics.magcal.gdf.scedasticity import DataScedasticity
 from machinegnostics.magcal.gdf.data_membership import DataMembership
@@ -72,6 +74,16 @@ def audit(x, label, out):
 
     # bounds of normality come from the EGDF (audit step 8)
     print("bounds of normality (EGDF):", egdf.LB, egdf.UB)
+
+    # paired gnostic intervals (audit step 8b): Z0 tolerance interval and typical data interval
+    ia = IntervalAnalysis(verbose=False, flush=False)
+    ia.fit(x)
+    iv = ia.results()
+    print("Z0 tolerance interval:", round(float(iv["Z0L"]), 4), "to", round(float(iv["Z0U"]), 4), "| Z0:", round(float(iv["Z0"]), 4))
+    print("typical data interval:", round(float(iv["ZL"]), 4), "to", round(float(iv["ZU"]), 4))
+    m_, s_ = float(np.mean(x)), float(np.std(x, ddof=1))
+    h_ = stats.t.ppf(0.975, len(x) - 1) * s_ / np.sqrt(len(x))
+    print("classical 95% CI of the mean:", round(m_ - h_, 4), "to", round(m_ + h_, 4))
 
     mem = DataMembership(gdf=egdf, verbose=False)
     mem.fit()
