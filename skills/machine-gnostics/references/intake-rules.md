@@ -10,6 +10,19 @@ Before any size test, find out what each reading describes. Many datasets pool s
 
 A file of 500,000 rows can hold 40 readings of one process. The process is the unit of decision, so the process is what gets classified.
 
+## Step A0: Question card on upload
+
+Whenever an uploaded file holds data from several processes, or its columns are not self-explanatory, create a question card before writing any analysis code. The card asks the user what each column means and how the data was produced. The answers decide which code is written and how it is written.
+
+Use the AskUserQuestion tool. Group the questions into one card of up to four questions, and ask the rest in a follow-up card. Each question should cover one of these:
+
+1. **Columns.** What does each column measure, and in what unit?
+2. **Process.** Which column or value identifies the process, line or site each reading came from?
+3. **Scope.** Which process or subset does the question concern?
+4. **Collection.** How were the readings taken: repeated under the same conditions, or from a live system?
+
+Where a column's meaning is obvious, skip that question. Do not write analysis code for a column whose meaning is still unknown.
+
 ## Step B: Small or big, two checks
 
 A problem is **small** when either of these holds for the filtered group.

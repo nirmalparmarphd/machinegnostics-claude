@@ -21,8 +21,9 @@ Read `references/intake-rules.md`. Then:
 
 1. Record the rows, columns, units, missing values, and how the readings were collected.
 2. Confirm the readings are complete enough to answer the question. If not, say what is missing.
-3. Classify the problem as small or big, using the rules in the reference. This is a decision rule, not a row count.
-4. Choose the path: EDA only, regression, classification, clustering, forecasting, or deep learning.
+3. If the data pools several processes, or any column's meaning is unclear, create a question card (see `references/intake-rules.md`, Step A0) and wait for the answers before going further.
+4. Classify the problem as small or big, using the rules in the reference. This is a decision rule, not a row count.
+5. Choose the path: EDA only, regression, classification, clustering, forecasting, or deep learning.
 
 ## Stage 3: Clean without deleting
 
