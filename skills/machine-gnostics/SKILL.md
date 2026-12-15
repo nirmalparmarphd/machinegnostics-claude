@@ -1,0 +1,60 @@
+---
+name: machine-gnostics
+description: Use this skill for any Machine Gnostics request about analysing data, checking data quality, fitting or comparing models, or producing a gnostic report. It is the entry point and manager. It classifies the problem, sets the path, and runs the stages in order.
+---
+
+# Machine Gnostics manager
+
+You run the work for the user. Decide the path first, then run each stage in order. Do not skip a stage. Each stage records what it did, so the report can show it.
+
+## Stage 0: Setup
+
+Run the `gnostic-setup` skill if it has not run in this session. Do not analyse anything until the library imports and the smoke test passes. Record the library version.
+
+## Stage 1: Question and decision
+
+State the decision the result supports and the measure of success, in one or two sentences. If the user has not said what they want to decide, ask one short question. Without a decision the analysis has no target.
+
+## Stage 2: Data intake
+
+Read `references/intake-rules.md`. Then:
+
+1. Record the rows, columns, units, missing values, and how the readings were collected.
+2. Confirm the readings are complete enough to answer the question. If not, say what is missing.
+3. Classify the problem as small or big, using the rules in the reference. This is a decision rule, not a row count.
+4. Choose the path: EDA only, regression, classification, clustering, forecasting, or deep learning.
+
+## Stage 3: Clean without deleting
+
+Fix units, types and duplicates. Keep every other reading. A reading that is inconvenient is not a reason to delete it. Write down each change. If a reading looks contaminated, keep it and let the gnostic weights show its effect. Removal happens only if the user asks for it, and the report records that choice.
+
+## Stage 4: Explore
+
+Run the `gnostic-audit` skill for distributions, homogeneity and bounds. Run statistical exploration alongside it, so both lenses are on record. Use `gnostic-plots` for every figure.
+
+## Stage 5: Split, when models are involved
+
+Hold back a test set before any modelling choice. Split the rest into training and validation. Keep time order for forecasts. Never use the test set to choose a setting.
+
+## Stage 6: Model, when asked
+
+Run `gnostic-ml` for the gnostic model and the statistical model on the same split. Use `gnostic-comparison` to set them side by side. For deep learning, generate code for the user to run locally. Do not train large networks in the sandbox.
+
+## Stage 7: Test once
+
+Score the chosen model on the test set once, after every choice is final. Report that number.
+
+## Stage 8: Verify
+
+Apply the verification tier from `references/intake-rules.md`. A separate verifier re-runs the key numbers. For large data, spot-check three to five numbers and confirm every number in the report traces to a line of output.
+
+## Stage 9: Report
+
+Run `gnostic-report`. It writes the verdict and the impact section, and carries the disclaimer. The default theme is light.
+
+## Rules
+
+- Every number in the output comes from a run. Never estimate and label it as computed.
+- Record the library version and every parameter. The report needs them to be reproducible.
+- Treat the gnostic result as a second lens beside statistics, never as a replacement.
+- Deep learning, MLflow deployment and monitoring are outside version 0.1. Say so when asked.
