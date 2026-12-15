@@ -2,6 +2,10 @@
 
 ## Step A: Identify the process first
 
+## Small data: pair every confidence interval
+
+When the group is small, every confidence interval in the exploratory analysis is calculated together with the gnostic interval analysis (`IntervalAnalysis`). The gnostic analysis always returns a pair: the Z0 tolerance interval and the typical data interval. Report both beside the classical intervals, and never report a classical interval without its gnostic pair.
+
 ## Mixed conditions: ask before pooling
 
 When a file holds many distinct conditions together (for example many products, lines, sites, operating ranges or test setups that all sit in one table), do not pool them and do not pick one silently. Stop and ask the user a clarification card first:

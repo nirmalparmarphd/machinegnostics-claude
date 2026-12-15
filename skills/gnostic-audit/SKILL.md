@@ -25,6 +25,10 @@ Run them in this order. A model's bounds depend on these verdicts, so do not rea
 6. **Outlier groups.** Run `DataMembership` on the `EGDF`. Always list the flagged readings by index, value and weight in the report. Keep every reading.
 7. **Shape review.** Fit `ELDF` with a variable scale parameter (`varS=True`) and read its density. List each peak and each valley, with the value where it sits and how deep it is. Note where the scale parameter changes most. Report these as observations, and turn anything the analyst cannot explain into a follow-up question for the user (see the manager's Stage 4b).
 8. **Bounds.** Once the checks pass, report the lower and upper bounds of normality from the `EGDF`.
+8b. **Interval analysis, paired.** Run `IntervalAnalysis` on the group. It always gives a pair, and both intervals are reported together:
+   - the **Z0 tolerance interval** (`Z0L` to `Z0U`), which covers the typical value, set beside the classical 95% confidence interval of the mean;
+   - the **typical data interval** (`ZL` to `ZU`), which covers where the readings lie, set beside the classical 95% interval of the readings.
+   For small data, every confidence interval computed in the exploratory analysis is paired with this gnostic interval analysis. Report the two side by side with the same group and parameters, and state where they agree or differ.
 9. Plot with `gnostic-plots`. Always show the density (for homogeneity) and the flagged readings. Show the spread-across-levels plot (for scedasticity) only when the verdict is heteroscedastic; the verdict text still appears for homoscedastic data.
    - Give each plot a short plain-language reading guide written for someone new to the theory: what the axes mean, what to look for, and what this result means for the data.
    - When a flagged reading changes a verdict, show it in its own highlighted block with the reason it matters.
@@ -53,6 +57,7 @@ Rules for the cluster loop:
 | Homoscedastic | One scale parameter is enough |
 | Heteroscedastic | Use a variable scale parameter |
 | Outlier groups present | Keep the readings, investigate the cause, report their weights |
+| Small group (any confidence interval in the EDA) | Run the paired gnostic interval analysis alongside each confidence interval |
 
 ## Rules
 
