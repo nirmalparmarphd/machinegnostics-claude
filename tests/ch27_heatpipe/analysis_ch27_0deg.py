@@ -70,9 +70,11 @@ def audit(x, label, out):
         fig.savefig(out / f"scedasticity_{tag}.png", dpi=150)
         plt.close("all")
 
+    # bounds of normality come from the EGDF (audit step 8)
+    print("bounds of normality (EGDF):", egdf.LB, egdf.UB)
+
     mem = DataMembership(gdf=egdf, verbose=False)
-    lb, ub = mem.fit()
-    print("membership bounds:", lb, ub)
+    mem.fit()
 
     egdf.plot()
     plt.savefig(out / f"egdf_{tag}.png", dpi=150)

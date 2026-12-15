@@ -8,4 +8,4 @@ machinegnostics 0.0.8
 == TR[K/W]: 14 readings (minimum used: 5) ==
 homogeneous: True | density peaks: 1
 scedasticity: heteroscedastic | S_local: 1.069 | S_global: 1.758
-membership bounds: 1.1392394996630235 1.1707605003369763
+bounds of normality (EGDF): 1.125004229010903 1.1850568605485559
