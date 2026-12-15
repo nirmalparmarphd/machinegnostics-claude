@@ -101,21 +101,24 @@ def audit(x, label, out):
     h_ = t_ * s_ / np.sqrt(len(x))
     print("classical 95% CI of the mean:", round(m_ - h_, 4), "to", round(m_ + h_, 4))
 
-    # error-bar comparison (custom plot): both lenses side by side, for small data
-    z0 = float(iv["Z0"])
-    rows = [
-        ("classical 95%\nCI of mean", m_, m_ - h_, m_ + h_, "o", "#009688"),
-        ("gnostic Z0\ntolerance", z0, float(iv["Z0L"]), float(iv["Z0U"]), "s", "#00BCD4"),
-        ("classical range\nof readings", m_, m_ - t_ * s_, m_ + t_ * s_, "o", "#009688"),
-        ("gnostic typical\ndata interval", z0, float(iv["ZL"]), float(iv["ZU"]), "s", "#00BCD4"),
-    ]
-    fig, ax = plt.subplots(figsize=(8, 4.5))
-    for i, (name, c, lo, hi, mk, col) in enumerate(rows):
-        ax.errorbar(i, c, yerr=[[c - lo], [hi - c]], fmt=mk, color=col, capsize=6, lw=2)
-    ax.set_xticks(range(len(rows)))
-    ax.set_xticklabels([r[0] for r in rows], fontsize=8)
+    # ordering check: the gnostic pair nests on one centre (library docstring)
+    zl, z0l, z0, z0u, zu = (float(iv[k]) for k in ("ZL", "Z0L", "Z0", "Z0U", "ZU"))
+    if not (zl < z0l < z0 < z0u < zu):
+        raise ValueError(f"gnostic pair does not nest: ZL={zl}, Z0L={z0l}, Z0={z0}, Z0U={z0u}, ZU={zu}")
+
+    # error-bar comparison (custom plot): classical pair at one position, gnostic pair nested at another
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    # classical pair: mean CI and range of readings, centred on the sample mean
+    ax.errorbar(0, m_, yerr=[[h_], [h_]], fmt="o", color="#009688", capsize=6, lw=2, label="classical 95% CI of mean")
+    ax.errorbar(0, m_, yerr=[[t_ * s_], [t_ * s_]], fmt="none", ecolor="#009688", capsize=10, lw=1, alpha=0.5, label="classical range of readings")
+    # gnostic pair: typical data interval (outer) and Z0 tolerance interval (inner), both centred on Z0
+    ax.errorbar(1, z0, yerr=[[z0 - zl], [zu - z0]], fmt="none", ecolor="#00BCD4", capsize=10, lw=2, alpha=0.5, label="gnostic typical data interval")
+    ax.errorbar(1, z0, yerr=[[z0 - z0l], [z0u - z0]], fmt="s", color="#00BCD4", capsize=6, lw=3, label="gnostic Z0 tolerance interval")
+    ax.set_xticks([0, 1])
+    ax.set_xticklabels(["classical pair", "gnostic pair (shared Z0)"], fontsize=9)
     ax.set_ylabel("TR (K/W)")
-    ax.set_title("Error-bar comparison of the two lenses (custom plot)")
+    ax.set_title("Error-bar comparison: each pair on one position (custom plot)")
+    ax.legend(fontsize=7, loc="upper left")
     fig.savefig(out / f"errorbar_{tag}.png", dpi=150)
     plt.close("all")
 
