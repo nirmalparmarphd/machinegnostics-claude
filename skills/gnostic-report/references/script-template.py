@@ -13,16 +13,13 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt  # used only to save the library's figures
 
 import machinegnostics
 from machinegnostics.magcal import EGDF, ELDF
 from machinegnostics.magcal.gdf.homogeneity import DataHomogeneity
 from machinegnostics.magcal.gdf.scedasticity import DataScedasticity
 from machinegnostics.magcal.gdf.data_membership import DataMembership
-
-# Fixed legend colours, as in the report plots.
-LEGEND = {"fit": "blue", "density": "red", "dlb": "green", "dub": "orange"}
 
 # Process filter and parameters recorded in the report.
 PROCESS_FILTER = None          # e.g. {"column": "line", "value": "A"}

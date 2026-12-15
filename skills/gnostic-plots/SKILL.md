@@ -24,7 +24,7 @@ Pick by the question, not by chart type.
 
 ## Legend standard
 
-Use the same legend in every library plot, so a reader learns it once. This follows the book's Chapter 8 legend.
+Library plots already use this legend by default, so leave their styling alone. It follows the book's Chapter 8 legend, and a reader who learns it once can read every plot.
 
 - Blue curve and dots: the fitted distribution function (EGDF, ELDF, QGDF or QLDF), one dot per reading.
 - Red curve and dots: the density, read on the right axis.
@@ -42,7 +42,7 @@ Write the value of each bound and of Z0 in the legend, as the library does.
 1. State the question the plot answers, in one sentence, before making it.
 2. Call the library's plot method. Use the matplotlib fallback only when no method exists for what is needed.
 3. Label axes with units. Put the conclusion in the title.
-4. Keep one colour meaning per figure. Use the report theme colours for report text and the legend colours for plot content.
+4. Use the library's default plot style. Do not restyle library plots: no custom colours, fonts or rcParams. The report theme applies only to the report's text and layout, never to the figures.
 5. Save each plot as a PNG at 150 dpi, so it can be embedded in the report.
 6. Write the reading guide: what the axes mean, what to look for, and what it means for this dataset.
 

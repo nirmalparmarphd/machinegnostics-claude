@@ -52,4 +52,4 @@ Every analysis ends with a report in this format, unless the user asks for anoth
 3. Fill in the placeholders: library version, process filter, scale parameters, minimum readings, and the value column. Remove any branch the analysis does not use.
 4. Run the script in the sandbox before delivery, on the same data. Its printed results must match the report. If they do not, fix the script or the report and run again.
 5. Deliver the script with the report. Include the plots folder, and state the install command in a comment at the top of the script.
-6. Keep the report's plot colours identical to the script's colours. The plot legend uses the book's standard colours, so a reader can match the figures to the code.
+6. Leave library plots in their default style, in the report and in the script. Only the report's text and layout use the theme.
