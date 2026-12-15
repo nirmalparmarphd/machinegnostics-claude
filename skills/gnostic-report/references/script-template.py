@@ -72,6 +72,16 @@ def audit(x, label, out):
         fig.savefig(out / f"scedasticity_{tag}.png", dpi=150)
         plt.close("all")
 
+        # when heteroscedastic, show the constant-scale (varS = False) fit next to the variable one,
+        # so the user can compare the two before choosing the settings
+        eldf_const = ELDF(varS=False, verbose=False, flush=False)
+        eldf_const.fit(x)
+        print("constant-scale ELDF (varS = False): S_local",
+              round(float(eldf_const.S_local), 3))
+        eldf_const.plot()
+        plt.savefig(out / f"eldf_constS_{tag}.png", dpi=150)
+        plt.close("all")
+
     # bounds of normality come from the EGDF (audit step 8)
     print("bounds of normality (EGDF):", egdf.LB, egdf.UB)
 
