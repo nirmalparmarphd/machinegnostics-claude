@@ -107,7 +107,7 @@ def audit(x, label, out):
         raise ValueError(f"gnostic pair does not nest: ZL={zl}, Z0L={z0l}, Z0={z0}, Z0U={z0u}, ZU={zu}")
 
     # error-bar comparison (custom plot): classical pair at one position, gnostic pair nested at another
-    fig, ax = plt.subplots(figsize=(7, 4.5))
+    fig, ax = plt.subplots(figsize=(7, 5.2))
     # classical pair: mean CI and range of readings, centred on the sample mean
     ax.errorbar(0, m_, yerr=[[h_], [h_]], fmt="o", color="#009688", capsize=6, lw=2, label="classical 95% CI of mean")
     ax.errorbar(0, m_, yerr=[[t_ * s_], [t_ * s_]], fmt="none", ecolor="#009688", capsize=10, lw=1, alpha=0.5, label="classical range of readings")
@@ -118,7 +118,7 @@ def audit(x, label, out):
     ax.set_xticklabels(["classical pair", "gnostic pair (shared Z0)"], fontsize=9)
     ax.set_ylabel("TR (K/W)")
     ax.set_title("Error-bar comparison: each pair on one position (custom plot)")
-    ax.legend(fontsize=7, loc="upper left")
+    ax.legend(fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2, frameon=False)
     fig.savefig(out / f"errorbar_{tag}.png", dpi=150)
     plt.close("all")
 
