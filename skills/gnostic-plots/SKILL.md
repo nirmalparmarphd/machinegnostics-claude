@@ -57,7 +57,7 @@ Write the value of each bound and of Z0 in the legend, as the library does.
 
 Whenever an error bar or interval is computed for a column or feature, plot the error-bar comparison with it. It shows the uncertainty of the data at a glance.
 
-- **Small data:** show both lenses in one plot. The classical pair (mean CI and range of readings) sits in one column; the gnostic pair sits in another column. Draw each gnostic pair together, at one position, centred on the same Z0, with the tolerance interval nested inside the typical data interval. Label each bar with what it measures.
+- **Small data:** show both lenses in one plot. The classical side is the 95% confidence interval of the mean only, in one column; the gnostic pair sits in another column. Draw each gnostic pair together, at one position, centred on the same Z0, with the tolerance interval nested inside the typical data interval. Label each bar with what it measures.
 - **Large data:** show the classical intervals. Add the gnostic pair when the user asks for it or when the comparison matters for the decision.
 - Mark that this is a custom plot. The library's own plots keep their default style.
 - Caption: state which bar is the centre (mean or Z0), what each bar measures, and the observed count of readings inside each gnostic interval.
