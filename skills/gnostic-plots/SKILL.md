@@ -52,3 +52,13 @@ Write the value of each bound and of Z0 in the legend, as the library does.
 - Do not claim a feature you have not checked in the numbers.
 - Scale parameters belong with their function. Compare them only within the same kind of function.
 - For caption templates and details, read `references/plot-guide.md`.
+
+## Error-bar comparison (EDA)
+
+Whenever an error bar or interval is computed for a column or feature, plot the error-bar comparison with it. It shows the uncertainty of the data at a glance.
+
+- **Small data:** show both lenses in one plot: the classical 95% intervals (mean, and range of readings) beside the gnostic pair (Z0 tolerance interval and typical data interval). Label each bar with what it measures.
+- **Large data:** show the classical intervals. Add the gnostic pair when the user asks for it or when the comparison matters for the decision.
+- Mark that this is a custom plot. The library's own plots keep their default style.
+- Caption: state which bar is the centre (mean or Z0), what each bar measures, and the observed count of readings inside each gnostic interval.
+- The gnostic intervals are deterministic and can take longer to compute than the classical ones. Say so to the user before running them on a large group.

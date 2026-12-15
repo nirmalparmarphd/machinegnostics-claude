@@ -92,8 +92,27 @@ def audit(x, label, out):
     print("Z0 tolerance interval:", round(float(iv["Z0L"]), 4), "to", round(float(iv["Z0U"]), 4), "| Z0:", round(float(iv["Z0"]), 4))
     print("typical data interval:", round(float(iv["ZL"]), 4), "to", round(float(iv["ZU"]), 4))
     m_, s_ = float(np.mean(x)), float(np.std(x, ddof=1))
-    h_ = stats.t.ppf(0.975, len(x) - 1) * s_ / np.sqrt(len(x))
+    t_ = stats.t.ppf(0.975, len(x) - 1)
+    h_ = t_ * s_ / np.sqrt(len(x))
     print("classical 95% CI of the mean:", round(m_ - h_, 4), "to", round(m_ + h_, 4))
+
+    # error-bar comparison (custom plot): both lenses side by side, for small data
+    z0 = float(iv["Z0"])
+    rows = [
+        ("classical 95%\nCI of mean", m_, m_ - h_, m_ + h_, "o", "#009688"),
+        ("gnostic Z0\ntolerance", z0, float(iv["Z0L"]), float(iv["Z0U"]), "s", "#00BCD4"),
+        ("classical range\nof readings", m_, m_ - t_ * s_, m_ + t_ * s_, "o", "#009688"),
+        ("gnostic typical\ndata interval", z0, float(iv["ZL"]), float(iv["ZU"]), "s", "#00BCD4"),
+    ]
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    for i, (name, c, lo, hi, mk, col) in enumerate(rows):
+        ax.errorbar(i, c, yerr=[[c - lo], [hi - c]], fmt=mk, color=col, capsize=6, lw=2)
+    ax.set_xticks(range(len(rows)))
+    ax.set_xticklabels([r[0] for r in rows], fontsize=8)
+    ax.set_ylabel("TR (K/W)")
+    ax.set_title("Error-bar comparison of the two lenses (custom plot)")
+    fig.savefig(out / f"errorbar_{tag}.png", dpi=150)
+    plt.close("all")
 
     mem = DataMembership(gdf=egdf, verbose=False)
     mem.fit()

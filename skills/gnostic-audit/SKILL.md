@@ -32,6 +32,7 @@ Run them in this order. A model's bounds depend on these verdicts, so do not rea
    - Report the count of readings inside the tolerance interval as well, and expect it to be low, because that interval describes the centre, not the readings.
    - Set each pair beside the classical 95% interval (of the mean, and of the readings). Explain that the two lenses answer different questions. Never describe a gnostic interval as a 95% or 100% probability interval.
    For small data, every confidence interval computed in the exploratory analysis is paired with this gnostic interval analysis.
+   Plot the error-bar comparison with `gnostic-plots` every time an interval is computed. `IntervalAnalysis` is deterministic and can take longer than the classical intervals, so tell the user before running it on a large group.
 9. Plot with `gnostic-plots`. Always show the density (for homogeneity) and the flagged readings. Show the spread-across-levels plot (for scedasticity) only when the verdict is heteroscedastic; the verdict text still appears for homoscedastic data.
    - Give each plot a short plain-language reading guide written for someone new to the theory: what the axes mean, what to look for, and what this result means for the data.
    - When a flagged reading changes a verdict, show it in its own highlighted block with the reason it matters.
