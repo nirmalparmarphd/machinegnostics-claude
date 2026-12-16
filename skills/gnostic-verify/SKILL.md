@@ -16,7 +16,7 @@ Read `references/checklist.md` for the full list of checks.
 
 ## Procedure
 
-1. Confirm the report has the library version, the process filter, the parameters, and the minimum readings figure with its source.
+1. Confirm the report has the library version, the process filter, the parameters with S='auto' stated, and the small-dataset warning when the group has fewer than 4 readings.
 2. Confirm the protocol: the agreement tolerance was set before the comparison, the test set was scored once, and no reading was removed without a recorded decision.
 3. Run the analysis script on the same data. Its printed results must match the report.
 4. Check each number in the report against the script output.

@@ -18,7 +18,7 @@ Every analysis ends with a report in this format, unless the user asks for anoth
 ## Report structure
 
 1. **Question.** One or two sentences: what the user wanted to know, and the data used.
-2. **Setup.** Library version, Python version, every parameter, the process filter, data size, and every preprocessing step. Include the minimum readings figure used and its source.
+2. **Setup.** Library version, Python version, every parameter (with S='auto' stated), the process filter, data size, and every preprocessing step. If the group has fewer than 4 readings, include the small-dataset warning.
 3. **What the gnostic lens says.** Three to five sentences, written for a reader new to gnostic analysis. Say whether the readings form one process, how the spread behaves, where the typical value (Z0) and the typical range sit, and what the user should decide next. Do not use a term before it is defined.
 4. **Data audit.** Homogeneity result with its scale parameter. Scedasticity plot and verdict, showing the plot only when the data is heteroscedastic. Flagged readings with index, value and weight, always. Any flagged reading that changes a verdict appears in a highlighted block with the reason it matters.
 5. **Gnostic perspective.** What the weights and distribution show about the structure of the data. For small data, include the paired gnostic interval analysis: a table with the Z0 tolerance interval and the typical data interval, each beside its classical 95% interval, and a sentence on where they agree or differ.
@@ -54,7 +54,7 @@ Every analysis ends with a report in this format, unless the user asks for anoth
    - Light theme by default, always. Use the dark theme only when the user asks for it.
    - If the format is not clear and it changes the work (for example, a dashboard needs more time), ask the user in a question card before building.
 2. Generate a separate Python script, `analysis_<name>.py`, from `references/script-template.py`. It reproduces every number and plot in the report, so a user can copy it and run it locally.
-3. Fill in the placeholders: library version, process filter, scale parameters, minimum readings, and the value column. Remove any branch the analysis does not use.
+3. Fill in the placeholders: library version, process filter, scale parameters, and the value column. Remove any branch the analysis does not use.
 4. Run the script in the sandbox before delivery, on the same data. Its printed results must match the report. If they do not, fix the script or the report and run again.
 5. Deliver the script with the report. Include the plots folder, and state the install command in a comment at the top of the script.
 6. Leave library plots in their default style, in the report and in the script. Only the report's text and layout use the theme.

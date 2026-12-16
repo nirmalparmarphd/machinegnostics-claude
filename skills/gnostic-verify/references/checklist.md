@@ -5,7 +5,7 @@
 - [ ] Library version recorded, and matches the version the script ran with.
 - [ ] Process filter recorded, with the rule used.
 - [ ] Every parameter recorded: scale settings, degree, iterations, tolerance, early stopping.
-- [ ] Minimum readings figure recorded, with its source.
+- [ ] Small-dataset warning present when the group has fewer than 4 readings.
 - [ ] Data size recorded for the filtered group and for the full file.
 
 ## Protocol
@@ -49,7 +49,7 @@
 ## Report content
 
 - [ ] The scope note appears as the last section.
-- [ ] The minimum readings note appears.
+- [ ] The small-dataset warning appears when the group has fewer than 4 readings.
 - [ ] Each flagged reading that changes a verdict has its own highlighted block with the reason.
 - [ ] The plain-language summary matches the verdict.
 

@@ -4,12 +4,8 @@
 
 ## Small data: pair every confidence interval
 
-Sample size for interval analysis:
-- **5 or more readings:** run the interval analysis and report it normally.
-- **4 readings:** run it, and state in the report that the sample is at the minimum.
-- **Fewer than 4 readings:** the analysis and the models still run. Warn the user, in the chat and in the report, that the data is far too small and that the results may not be reliable, because they may not convey the collective nature of the process. Mark every result from such a group as unreliable.
+Small-dataset warning: when a group has fewer than 4 readings, the analysis and the models still run, but the chat and the report say, in plain words, that the dataset is too small (fewer than 4 data points) and that the results may not be reliable. The minimum-readings figure used internally is not shown to the end user.
 
-When the group is small, every confidence interval in the exploratory analysis is calculated together with the gnostic interval analysis (`IntervalAnalysis`). The gnostic analysis always returns a pair: the Z0 tolerance interval and the typical data interval. Report both beside the classical intervals, and never report a classical interval without its gnostic pair.
 
 ## Mixed conditions: ask before pooling
 
