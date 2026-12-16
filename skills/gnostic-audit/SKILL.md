@@ -19,7 +19,7 @@ Run them in this order. A model's bounds depend on these verdicts, so do not rea
 
 1. Confirm the process filter from the intake stage. Run the audit only on the filtered group.
 2. Fit a global distribution function (`EGDF`) to the group.
-3. **Homogeneity.** Run `DataHomogeneity` on the fitted `EGDF`. Read `is_homogeneous` and `num_maxima`. Use `S='auto'` for the primary verdict. Then re-run at fixed scale values across the practical range, 0.1 to 2, and report whether the verdict holds at each. If the verdict changes across the range, it is scale-dependent: report it and ask the user before deciding.
+3. **Homogeneity.** Run `DataHomogeneity` on the fitted `EGDF`. Read `is_homogeneous` and `num_maxima`. Use `S='auto'` for the primary verdict. The automatic scale is chosen from the data and the distribution function. A fixed scale in the practical range 0.1 to 2 is an optional zoom view, used when the user asks to see the data differently or to look into a cluster breakdown. A small scale zooms in and can show small clusters; a large scale gives a smoother, zoomed-out view. A change in the number of peaks between views is an observation to explain in the report, not a failure of the primary verdict.
 4. Not homogeneous is not a stop by itself. Run the scedasticity test (step 5) and apply the decision table below.
 5. **Scedasticity.** Fit a local distribution function (`ELDF`, with a variable scale parameter) and run `DataScedasticity`. Read the `scedasticity` result. Compare spread across levels of the measurement, not across processes. Choose the levels before looking at the results.
 6. **Outlier groups.** Run `DataMembership` on the `EGDF`. Always list the flagged readings by index, value and weight in the report. Keep every reading.
