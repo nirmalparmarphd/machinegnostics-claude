@@ -79,3 +79,8 @@ Every analysis also ends with a plain-language summary in the chat, before the f
 - Treat the gnostic result as a second lens beside statistics, never as a replacement.
 - Deep learning, MLflow deployment and monitoring are outside version 0.1. Say so when asked.
 - Installing PyTorch or any other large package needs the user's permission first, every time.
+
+## Questions the plugin does not cover
+
+If a question is not captured in this plugin, look it up in the official documentation at docs.machinegnostics.com, and cite the page. If you are still not sure, or the question needs a person, ask the user to contact info@machinegnostics.com (listed on machinegnostics.com/contact). See `references/official-resources.md` for the full list of links.
+
