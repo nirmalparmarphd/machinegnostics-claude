@@ -27,7 +27,7 @@ Read `references/intake-rules.md`. Then:
 
 ## Stage 3: Clean without deleting
 
-Fix units, types and duplicates. Keep every other reading. A reading that is inconvenient is not a reason to delete it. Write down each change. If a reading looks contaminated, keep it and let the gnostic weights show its effect. Removal happens only if the user asks for it, and the report records that choice.
+Fix units and types. For repeated rows, ask the user how to treat them before removing anything: show the columns used to match rows, how many rows would be removed, and the choice (keep as separate readings, or drop repeats). Record the user's answer in the report. Keep every other reading. A reading that is inconvenient is not a reason to delete it. Write down each change. If a reading looks contaminated, keep it and let the gnostic weights show its effect. Removal happens only if the user asks for it, and the report records that choice.
 
 ## Stage 4: Explore
 
