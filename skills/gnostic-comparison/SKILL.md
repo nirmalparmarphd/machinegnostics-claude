@@ -7,7 +7,7 @@ description: Use this skill whenever the user asks how Machine Gnostics compares
 
 Run both lenses on the same data and read the two answers side by side. Neither lens is ranked above the other. The aim is to show where the answers agree, where they differ, and which readings drive the difference.
 
-Use `S='auto'` for every fit in this skill, unless the user asks for a specific scale value.
+Use `scale='auto'` for every model in this skill, unless the user asks for a specific scale value.
 
 ## Before running anything
 
@@ -17,7 +17,7 @@ Use `S='auto'` for every fit in this skill, unless the user asks for a specific 
 
 ## Procedure
 
-1. Fit the statistical model (least squares) and the gnostic model on the same training readings.
+1. Fit the statistical model (least squares) and the gnostic model on the same training readings. For regression, `scripts/ml_compare.py` in the gnostic-ml skill does this and writes the agreement table.
 2. Compute the agreed measures for both on the same test readings.
 3. Check each measure against the tolerance.
 4. **If the answers agree within tolerance:** report both answers. Agreement adds confidence, and the decision rests on more than one reading of the data.

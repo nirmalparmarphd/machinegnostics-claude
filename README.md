@@ -35,6 +35,7 @@ Install the `.plugin` file in Claude. Then ask Claude to run `gnostic-setup`, wh
 - Python 3.9 or newer. The library declares `Requires-Python >=3.9`.
 - `machinegnostics` 0.0.8 is the tested version. The plugin installs the latest release unless you ask for a specific version, and it tells you which version it installed.
 - For the report script: `numpy`, `pandas`, `matplotlib`, `scipy`.
+- For the model comparison (`gnostic-ml` script): `scikit-learn`, `pandas`, `matplotlib`, `numpy`. The standard models come from scikit-learn.
 
 ## Scale
 

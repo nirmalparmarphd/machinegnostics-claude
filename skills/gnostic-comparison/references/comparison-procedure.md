@@ -12,8 +12,8 @@
 
 ## Calculation
 
-- Statistical fit: `numpy.polyfit(x, y, 1)` returns slope first, then intercept.
-- Gnostic fit: `magcal`-based `models.LinearRegressor`. Check the order of `coefficients` (intercept first, then slope in the lab) and the location of the weights (`model.params[-1]["weights"]` in the lab) against the installed version before use.
+- Statistical fit: scikit-learn `LinearRegression`. The script stores its coefficients intercept first, the same order as the library.
+- Gnostic fit: `machinegnostics.models.LinearRegressor`. `coefficients` come back intercept first (checked against machinegnostics 0.0.8). The final weights are `model.weights`, the normalised weights of the last iteration. Per-iteration weights are in `model._history` when `history=True`.
 - Both fits use the same training readings. Predictions are scored on the same test readings.
 
 ## Measures to report
