@@ -28,7 +28,7 @@
 - [ ] Each verdict states the scale parameter that produced it.
 - [ ] Local scale S_local lies in the practical range, 0.1 to 2. Any value outside is flagged.
 - [ ] The primary analysis uses `S='auto'`. Fixed scale values appear only as optional zoom views, when the user asks for them, and each zoom states its scale. `varS=True` is used only with `S='auto'`.
-- [ ] Groups with fewer than 4 readings are not analysed.
+- [ ] Groups with fewer than 4 readings are analysed with a warning that the results may not be reliable, in the chat and in the report.
 - [ ] Global scale S_global is quoted with EGDF or QGDF only.
 - [ ] The homogeneity verdict agrees with the number of peaks in the density.
 - [ ] The scedasticity verdict agrees with the scale parameter's behaviour across the range.
