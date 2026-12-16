@@ -33,19 +33,17 @@ from machinegnostics.magcal.gdf.homogeneity import DataHomogeneity
 from machinegnostics.magcal.gdf.scedasticity import DataScedasticity
 from machinegnostics.magcal.gdf.data_membership import DataMembership
 
-MIN_READINGS = <MIN_READINGS>  # from the report's setup section
 
 
 def audit(x, label, out):
     """Run the gnostic audit on one group of readings and save its plots."""
     tag = re.sub(r"[^A-Za-z0-9_-]+", "_", str(label)).strip("_")
-    print(f"\n== {label}: {len(x)} readings (minimum used: {MIN_READINGS}) ==")
+    print(f"\n== {label}: {len(x)} readings ==")
     print("descriptive: mean", round(float(np.mean(x)), 6), "sd", round(float(np.std(x, ddof=1)), 6),
           "median", round(float(np.median(x)), 6), "min", round(float(np.min(x)), 6), "max", round(float(np.max(x)), 6))
     print("distinct values:", len(np.unique(np.round(x, 6))), "of", len(x))
-    if len(x) < MIN_READINGS:
-        print("skipped: fewer readings than the minimum set in the report")
-        return
+    if len(x) < 4:
+        print("WARNING: the dataset is too small (fewer than 4 data points); results may not be reliable")
 
     # flush=False keeps the fidelity and relevance values the analysis needs.
     egdf = EGDF(S="auto", verbose=False, flush=False)
