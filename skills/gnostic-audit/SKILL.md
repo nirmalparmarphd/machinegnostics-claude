@@ -54,6 +54,7 @@ Rules for the cluster loop:
 - Test result (library 0.0.8, pooled 40 W, 350 K group across all angles, 89 readings, at scale 0.1): the loop did not converge in 5 rounds. It removed readings every round (89, 48, 25, 13, 8) and never reached a homogeneous cluster. Do not run it silently. After each round, show the user the cluster and the readings removed, and ask before the next round. If a round removes more than half of the readings, stop and ask the user how to group the data instead.
 - `varS=True` requires `S='auto'` in the library, so the variable-scale verdict is always taken at the automatic scale.
 - Each round uses only the readings of the main cluster from the round before. Record the readings removed at each round and the reason.
+- The main cluster of each round must contain at least 4 readings. If a round leaves fewer than 4, stop, warn the user that the cluster is too small to describe the process, and ask how to proceed. Do not run a further round.
 - Stop as soon as a round is homogeneous. If no round is homogeneous after 5 rounds, stop and report the rounds to the user; do not continue.
 - No reading is removed without the user's written decision. Show the user the cluster and ask for confirmation before each round. A cluster removed without that confirmation is not valid.
 
