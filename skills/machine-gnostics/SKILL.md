@@ -58,6 +58,12 @@ Score the chosen model on the test set once, after every choice is final. Report
 
 Apply the verification tier from `references/intake-rules.md`. A separate verifier re-runs the key numbers. For large data, spot-check three to five numbers and confirm every number in the report traces to a line of output.
 
+## Scale policy
+
+- Default to `S='auto'` for every primary analysis, including the homogeneity, scedasticity and interval results.
+- Use a specific scale value only when the user asks for it, for example to look into a cluster breakdown. Then explore the values in the practical range 0.1 to 2, and report how the verdict changes with the scale.
+- Always state which scale produced each verdict.
+
 ## Stage 9: Report
 
 Run `gnostic-report`. It writes the verdict and the impact section, and carries the disclaimer. The default theme is light.
