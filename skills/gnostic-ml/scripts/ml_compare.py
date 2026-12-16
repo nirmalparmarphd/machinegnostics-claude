@@ -50,6 +50,8 @@ def regression(df, xcols, ycol, args, out):
     ids = df.index.to_numpy()
     Xtr, Xte, ytr, yte, itr, ite = train_test_split(X, y, ids, test_size=args.test_fraction, random_state=args.seed)
     print(f"split: {len(ytr)} training readings, {len(yte)} test readings (seed {args.seed})")
+    if len(ytr) < 2 or len(yte) < 1:
+        raise SystemExit("STOP: too few readings for a training set of at least 2 and a test set of at least 1; collect more readings")
 
     std = LinearRegression().fit(Xtr, ytr)
     std_coef = np.r_[std.intercept_, std.coef_]  # intercept first, as the library
@@ -139,6 +141,8 @@ def classification(df, xcols, ycol, args, out):
     Xtr, Xte, ytr, yte, itr, ite = train_test_split(X, y, ids, test_size=args.test_fraction,
                                                     random_state=args.seed, stratify=y)
     print(f"split: {len(ytr)} training readings, {len(yte)} test readings (seed {args.seed}, stratified)")
+    if len(ytr) < 2 or len(yte) < 1 or min(np.bincount(np.unique(ytr, return_inverse=True)[1])) < 1:
+        raise SystemExit("STOP: too few readings for a training set and a test set with every class; collect more readings")
 
     # no regularisation, to match the gnostic model: older scikit-learn uses penalty=None, newer uses alpha=0
     if "penalty" in LogisticRegression().get_params():
