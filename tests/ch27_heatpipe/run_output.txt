@@ -7,7 +7,7 @@ parameters: S='auto' for every fit; EGDF flush=False verbose=False; ELDF varS=Tr
 89 rows after Te_mean[K] = 350
 14 rows after alpha = 0
 
-== TR[K/W]: 14 readings (minimum used: 5) ==
+== TR[K/W]: 14 readings ==
 descriptive: mean 1.156429 sd 0.008419 median 1.16 min 1.14 max 1.17
 distinct values: 4 of 14
 homogeneous: True | density peaks: 1 | peak positions: [1.1567]
