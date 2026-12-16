@@ -76,6 +76,8 @@ Every analysis also ends with a plain-language summary in the chat, before the f
 
 Read `references/status-and-decisions.md` before Stage 0. Every stage writes to `analysis_state.json` with `scripts/status.py`, so the chat card, the Claude Code view and any side panel show the same progress. At each stage change and before each decision, show the status card. Decisions use the fixed sets in the reference, with the recommended option first. Do not start the next stage while a decision is pending.
 
+The user should not need to type commands. Offer the fixed quick actions in `references/quick-actions.md` (start menu, after each stage, decisions, report format) and ask the user to attach files rather than give paths.
+
 ## Rules
 
 - Every number in the output comes from a run. Never estimate and label it as computed.
