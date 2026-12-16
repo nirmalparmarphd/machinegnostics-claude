@@ -55,7 +55,7 @@ def audit(x, label, out):
     homo.fit(plot=False)
     peaks = len(homo.picks)
     print("homogeneous:", homo.is_homogeneous, "| density peaks:", peaks,
-          "| peak positions:", [round(float(p), 4) for p in np.atleast_1d(homo.picks)] if peaks else [])
+          "| peak positions:", [round(float(p["position"]), 4) for p in homo.picks] if peaks else [])
     print("EGDF Z0:", round(float(egdf.z0), 5), "| S_global:", round(float(egdf.params["S_global"]), 4))
     print("bounds of normality (EGDF):", round(float(egdf.LB), 4), round(float(egdf.UB), 4))
     if bool(homo.is_homogeneous) != (peaks == 1):
