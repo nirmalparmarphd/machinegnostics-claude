@@ -60,8 +60,9 @@ Apply the verification tier from `references/intake-rules.md`. A separate verifi
 
 ## Scale policy
 
-- Default to `S='auto'` for every primary analysis, including the homogeneity, scedasticity and interval results.
-- Use a specific scale value only when the user asks for it, for example to look into a cluster breakdown. A manual scale is a zoom: a small scale (0.1) shows small clusters, a large scale (up to 2) gives a smoother overall view. Explore values in the practical range 0.1 to 2 when asked, and report what each view shows.
+- Use `S='auto'` for every model and every verdict: the homogeneity, scedasticity, interval and membership results, and every regression or classification fit, unless the user asks for a specific scale.
+- If the user asks about a scale, or seems confused by a different result from another scale, explain the zoom: `S='auto'` is the view the model picks for the data and distribution function; a small scale zooms in to show small clusters; a large scale gives a smoother, zoomed-out view.
+- Use a specific scale value only when the user asks for it, for example to look into a cluster breakdown. Explore values in the practical range 0.1 to 2 when asked, and report what each view shows.
 - Always state which scale produced each verdict.
 
 ## Stage 9: Report

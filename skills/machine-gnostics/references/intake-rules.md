@@ -4,7 +4,10 @@
 
 ## Small data: pair every confidence interval
 
-A small group needs at least 4 readings. Below 4, do not run the audit; report that the group is too small and ask the user how to proceed.
+Sample size for interval analysis:
+- **5 or more readings:** run the interval analysis and report it normally.
+- **4 readings:** run it, and state in the report that the sample is at the minimum.
+- **Fewer than 4 readings:** do not run the interval analysis. Warn the user that the data is far too small and may not convey the collective nature of the process, then ask how to proceed.
 
 When the group is small, every confidence interval in the exploratory analysis is calculated together with the gnostic interval analysis (`IntervalAnalysis`). The gnostic analysis always returns a pair: the Z0 tolerance interval and the typical data interval. Report both beside the classical intervals, and never report a classical interval without its gnostic pair.
 

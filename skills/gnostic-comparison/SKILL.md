@@ -7,6 +7,8 @@ description: Use this skill whenever the user asks how Machine Gnostics compares
 
 Run both lenses on the same data and read the two answers side by side. Neither lens is ranked above the other. The aim is to show where the answers agree, where they differ, and which readings drive the difference.
 
+Use `S='auto'` for every fit in this skill, unless the user asks for a specific scale value.
+
 ## Before running anything
 
 1. **Set the tolerance for agreement.** Ask the user for the tolerance in the units of the answer, for example a percentage of the statistical estimate. If the user gives none, propose a default and ask them to confirm it. The tolerance belongs to the protocol, so it is fixed before any result is seen.

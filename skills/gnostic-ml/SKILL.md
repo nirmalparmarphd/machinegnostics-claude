@@ -7,6 +7,8 @@ description: Use this skill when the user asks to fit, compare or evaluate a reg
 
 Fit the gnostic model and the standard model on the same training readings. Score both on the same test readings. Report both, and explain any difference through the weights.
 
+Use `S='auto'` for every fit in this skill, unless the user asks for a specific scale value.
+
 ## Before fitting
 
 1. Confirm the intake stage is complete: the data context card is answered, the process is filtered, and the homogeneity check has passed. If homogeneity fails, fit each group separately or ask the user how to group the readings.
