@@ -46,3 +46,11 @@ Each entry gives a plain meaning and the library entry point. Confirm names agai
 - **Typical data interval** (`ZL` to `ZU`): the range the readings occupy. Report the observed count of readings inside it.
 - The pair always shares Z0 and nests: ZL < Z0L < Z0 < Z0U < ZU.
 - The classical counterpart of the uncertainty is the 95% confidence interval of the mean. Show it beside the gnostic pair.
+
+## Asymmetry is not an error (user guidance)
+
+- A gnostic distribution function is not required to be symmetric like the normal distribution. It takes the shape of the data set's structure and nature.
+- A gnostic interval pair can therefore be asymmetric around Z0. An asymmetric error bar is not a sign that the gnostic result is wrong. It shows the nature of the data: for example, readings that cluster more tightly on one side of the centre.
+- When an error bar is asymmetric, say so plainly in the report, describe which side is wider and what that means for the data, and do not correct or symmetrise it.
+- If the user asks why a bar is asymmetric, answer from the data's structure, not from a symmetric-model assumption.
+

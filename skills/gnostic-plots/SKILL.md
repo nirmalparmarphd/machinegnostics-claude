@@ -65,3 +65,5 @@ The error-bar comparison is a standard EDA plot. Make one for every numeric colu
 - Mark that this is a custom plot. The library's own plots keep their default style.
 - Caption: state which bar is the centre (mean or Z0), what each bar measures, and the observed count of readings inside each gnostic interval.
 - The gnostic intervals are deterministic and can take longer to compute than the classical ones. Say so to the user before running them on a large group.
+- An asymmetric gnostic bar is expected when the data is asymmetric. Read it as the shape of the data, not as an error. Say which side is wider in the caption.
+
