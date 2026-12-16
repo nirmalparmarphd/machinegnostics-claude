@@ -72,6 +72,10 @@ Run `gnostic-report`. It writes the verdict and the impact section, and carries 
 
 Every analysis also ends with a plain-language summary in the chat, before the file is offered. It says in a few sentences what the gnostic lens is saying about the data: whether the readings form one process, how the spread behaves, where the typical value and the typical range sit, and what the user should decide next. Write it for someone new to gnostic analysis, and define each term the first time it appears.
 
+## Status, progress and decisions
+
+Read `references/status-and-decisions.md` before Stage 0. Every stage writes to `analysis_state.json` with `scripts/status.py`, so the chat card, the Claude Code view and any side panel show the same progress. At each stage change and before each decision, show the status card. Decisions use the fixed sets in the reference, with the recommended option first. Do not start the next stage while a decision is pending.
+
 ## Rules
 
 - Every number in the output comes from a run. Never estimate and label it as computed.
