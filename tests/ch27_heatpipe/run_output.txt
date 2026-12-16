@@ -1,4 +1,6 @@
 machinegnostics 0.0.8
+python 3.13.18
+parameters: S='auto' for every fit; EGDF flush=False verbose=False; ELDF varS=True and varS=False; IntervalAnalysis flush=False verbose=False
 34,791 rows read
 12,649 distinct readings on columns ['TR[K/W]', 'Q[W]', 'Te_mean[K]', 'alpha']
 2,241 rows after Q[W] = 40
@@ -6,11 +8,19 @@ machinegnostics 0.0.8
 14 rows after alpha = 0
 
 == TR[K/W]: 14 readings (minimum used: 5) ==
-homogeneous: True | density peaks: 1
+descriptive: mean 1.156429 sd 0.008419 median 1.16 min 1.14 max 1.17
+distinct values: 4 of 14
+homogeneous: True | density peaks: 1 | peak positions: [1.1567]
+EGDF Z0: 1.15668 | S_global: 1.7581
+bounds of normality (EGDF): 1.125 1.1851
+ELDF varS=True Z0: 1.16001 | ELDF varS=False Z0: 1.15803
+ELDF S_local (varS=True): 1.0693 | (varS=False): 1.0693
+per-reading scale_parameter (varS=True): [0.4, 0.2, 0.2, 0.2, 0.2, 0.2, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
 scedasticity: heteroscedastic | S_local: 1.069 | S_global: 1.758
 constant-scale ELDF (varS = False): S_local 1.069
-bounds of normality (EGDF): 1.125004229010903 1.1850568605485559
 Z0 tolerance interval: 1.1568 to 1.1589 | Z0: 1.158
 typical data interval: 1.1492 to 1.1652
 pair ordering ZL < Z0L < Z0 < Z0U < ZU: True
 classical 95% CI of the mean: 1.1516 to 1.1613
+membership tolerance bounds (LSB, USB): 1.1392 1.1708
+flagged readings: none

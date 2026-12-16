@@ -1,0 +1,7 @@
+Python 3.13.18
+[PASS] import machinegnostics: imported
+[PASS] library version: version 0.0.8
+[PASS] distribution function (EGDF): EGDF fitted on 9 readings
+[PASS] linear regression: LinearRegressor fitted and predicted
+
+All checks passed.
