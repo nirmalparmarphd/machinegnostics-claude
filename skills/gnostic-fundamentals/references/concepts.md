@@ -15,15 +15,15 @@ Each entry gives a plain meaning and the library entry point. Confirm names agai
 | Homogeneity | Whether the density has one peak, meaning one process | `magcal.gdf.homogeneity.DataHomogeneity` |
 | Scedasticity | Whether the spread stays the same across the range | `magcal.gdf.scedasticity.DataScedasticity` |
 | Bounds of normality | The limits set by the readings' own structure | derived from the fitted EGDF |
-| Local scale parameter S_local | Sets how sharply the weights fall; lies between 0 and 2. Used by ELDF, QLDF and the gnostic weights | fitted with ELDF or QLDF, reported with the result |
-| Global scale parameter S_global | The scale for the whole sample, reported by EGDF and QGDF. Quote it with its own function, never with S_local | reported by EGDF |
+| Local scale parameter S_local | Sets how sharply the weights fall, for each reading when `varS` is True. Practical range 0.1 to 2 | computed by ELDF (and QLDF); the floor is `minimum_varS` |
+| Global scale parameter S_global | One scale for the whole sample. EGDF shows it; ELDF computes it as well, next to S_local. Quote it with the function that produced it | shown by EGDF; computed by ELDF |
 | Residual entropy | A measure of how much structure is still unexplained, used to stop the fit | reported in the model's history |
 
 ## Theory notes
 
 - The gnostic characteristics come in two families. Estimating characteristics are bounded and describe how well a reading fits. Quantifying characteristics are unbounded and describe how much a reading departs from the fit. Use this only when the user asks for the mathematics.
-- The local scale S_local lies between 0 and 2. It drives the weights of ELDF and QLDF. Flag any value outside that range in a report.
-- S_global belongs to EGDF and QGDF. Compare scale parameters only within the same kind of function.
+- S_local drives the weights of ELDF and QLDF. Its practical range is 0.1 to 2. Flag any value outside that range in a report.
+- S_global is shown by EGDF and computed by ELDF. Compare scale parameters only within the same kind of function.
 - A fitted distribution function can be plotted and compared with a classical fit.
 
 ## Sources for the explanation
@@ -53,4 +53,12 @@ Each entry gives a plain meaning and the library entry point. Confirm names agai
 - A gnostic interval pair can therefore be asymmetric around Z0. An asymmetric error bar is not a sign that the gnostic result is wrong. It shows the nature of the data: for example, readings that cluster more tightly on one side of the centre.
 - When an error bar is asymmetric, say so plainly in the report, describe which side is wider and what that means for the data, and do not correct or symmetrise it.
 - If the user asks why a bar is asymmetric, answer from the data's structure, not from a symmetric-model assumption.
+
+## Constant or variable scale: homoscedastic or heteroscedastic
+
+- `ELDF` with `varS=True` gives each reading its own scale parameter. No reading goes below `minimum_varS` (default 0.1). With `varS=False`, every reading uses one constant scale.
+- If the variable scale is the same for every reading, the data is homoscedastic. If the scale differs between readings, the data is heteroscedastic.
+- Each reading keeps its own value. Do not force one scale on all readings, and do not transform the data to make the scale constant. Both count as violating the data.
+- The book's advice: decide between the two by checking which version gives the better fit, and let the data decide. The `EGDF` function also makes an automatic choice of this setting.
+- The report states which version was used, the minimum scale, and the reason.
 
