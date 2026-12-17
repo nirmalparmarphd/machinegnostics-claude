@@ -67,6 +67,8 @@ def cmd_event(a):
     state["events"].append({"time": now(), "stage": a.stage, "text": a.text})
     if a.next_step is not None:
         state["next_step"] = a.next_step
+    elif a.status == "done":
+        state["next_step"] = None  # the old next step described this stage; do not show it after
     if a.verdict is not None:
         state["verdict"] = a.verdict
     save(a.state, state)
