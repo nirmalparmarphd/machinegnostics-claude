@@ -1,58 +1,166 @@
-# machinegnostics-claude
+# Machine Gnostics for Claude
 
-A Claude plugin for the Machine Gnostics Python library (`machinegnostics`). It runs gnostic analyses on data you supply and writes a report with the results, plots and the script that reproduces them.
+**Robust analysis of small data, by asking Claude.** Attach a file, pick an option, and Claude runs the [`machinegnostics`](https://github.com/MachineGnostics/machinegnostics) library on your readings. It shows you what the gnostic lens says beside the classical statistics, in plain language. The numbers come from a script you can run again yourself.
 
-Version 0.1.0 (local development, not yet published). Licence: GPL-3.0-only.
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+![Library](https://img.shields.io/badge/machinegnostics-latest%20(tested%200.0.8)-009688)
+![Version](https://img.shields.io/badge/plugin-0.1.0-144C62)
 
-## Skills
+---
 
-- `machine-gnostics`: the manager. Takes a question and data through the stages: setup, question, data intake, cleaning, exploration, splitting, modelling, testing, verification and report.
-- `gnostic-setup`: installs the library and runs the smoke test (`scripts/verify.py`).
-- `gnostic-fundamentals`: the concepts behind gnostic analysis (EGDF, ELDF, Z0, intervals).
-- `gnostic-audit`: homogeneity, scedasticity and outlier groups, with the paired gnostic intervals.
-- `gnostic-plots`: library plots and the error-bar comparison plot.
-- `gnostic-report`: the report (Word, PDF or HTML) and the `analysis_<name>.py` script that reproduces it.
-- `gnostic-ml`: gnostic models for regression and classification.
-- `gnostic-comparison`: gnostic and classical results side by side, with the agreement tolerance set by the user.
-- `gnostic-verify`: the verification checklist and the release verdict.
+## Why Machine Gnostics
 
-## Agent
+Statistics works best with many readings that follow a known distribution. Real projects often have **10, 20 or 40 readings**, with one or two that do not fit. In that case a single bad reading can move a mean or tip a slope. Machine Gnostics, built on Pavel Kovanic's *Mathematical Gnostics*, takes a different view:
 
-- `gnostic-verifier`: an independent check of a finished analysis. It does not see the working notes. It is used for groups under 500 readings and for decision-grade work.
+- **It assumes no distribution.** The distribution functions are learned from the readings.
+- **Nothing is deleted.** Each reading gets a weight or fidelity that says how well it fits. Readings that do not fit count less.
+- **The bounds come from the data,** not from a chosen significance level.
+- **It works on small samples,** where classical intervals get wide or fragile.
+
+This plugin puts that method one message away, and always reports it **beside** the classical answer, never in place of it.
 
 ## Install
 
-Build the package from this repository:
+**Claude Code**
 
 ```
-zip -r .build/machinegnostics-claude.plugin .claude-plugin agents skills README.md -x "*.DS_Store"
+/plugin marketplace add nirmalparmarphd/machinegnostics-claude
+/plugin install machinegnostics@machinegnostics
 ```
 
-Install the `.plugin` file in Claude. Then ask Claude to run `gnostic-setup`, which installs `machinegnostics` and runs the smoke test.
+On Claude Code 2.1.275 or later you can do it in one step: `/plugin install machinegnostics --marketplace nirmalparmarphd/machinegnostics-claude`.
+
+**Claude app (desktop or web)**: build the plugin file and install it in Claude:
+
+```
+git clone https://github.com/nirmalparmarphd/machinegnostics-claude && cd machinegnostics-claude
+zip -r machinegnostics.plugin .claude-plugin agents skills README.md LICENSE -x "*.DS_Store"
+```
+
+On first use, Claude installs the latest `machinegnostics` release (and `matplotlib`) and runs a smoke test. It tells you what it installs before it does.
+
+## Your first five minutes
+
+Say *"Machine Gnostics"* or ask about your data, and Claude offers four choices:
+
+| Choice | What happens |
+|---|---|
+| **1. Quick look at my data** (recommended) | Attach a CSV and answer one question: which column holds the readings, and which identifies the process. You get the typical value, the intervals, whether the readings form one process, a plot and a plain-language summary. |
+| **2. Full analysis with a report** | The complete path: data checks, exploration, models if you need them, an independent verification, and a Word, PDF or HTML report with the script that reproduces it. |
+| **3. Learn with a demo from the book labs** | Claude runs a lab from *Machine Gnostics: Small Data, Big Impact*, compares it with the book's printed output, and explains it. |
+| **4. Compare gnostic with statistics** | Both lenses on the same data, with an agreement tolerance you set before seeing any result. |
+
+In the Claude app the choices are buttons. In Claude Code you reply with a number.
+
+## What a quick look gives you
+
+A real example: thermal resistance of a pulsating heat pipe at four mounting angles (40 W, 350 K; data from the [heat pipe repository](https://github.com/nirmalparmarphd/machinegnostics-clphp), the case study of chapter 27 of the book labs).
+
+| Angle | Readings | Mean [95% CI of the mean] | Z0 (gnostic) | Typical data interval | One process? |
+|---|---|---|---|---|---|
+| 0° | 14 | 1.156 [1.152, 1.161] | 1.158 | 1.149 – 1.165 | yes |
+| 30° | 17 | 1.129 [1.126, 1.133] | 1.130 | 1.125 – 1.135 | yes |
+| 60° | 18 | 1.127 [1.119, 1.134] | 1.134 | 1.120 – 1.142 | yes |
+| 90° | 40 | 1.047 [1.035, 1.059] | 1.059 | 1.033 – 1.070 | yes, but two peaks |
+
+<p align="center"><img src="docs/heatpipe-90deg-errorbar.png" width="520" alt="Error-bar plot at 90 degrees: the classical mean and 95% confidence interval beside the gnostic Z0, tolerance interval and typical data interval"></p>
+
+At 90° a few low readings pull the mean down to 1.047. Z0, the gnostic typical value, stays at 1.059. The local density also shows **two states**, at about 1.00 and 1.06 K/W. Claude flags this as a question for you to answer before going further, because only someone who knows the rig can say whether it is two operating regimes. Every number above comes from `audit.py`, and matches the book lab to three decimals.
+
+## What the plugin can do
+
+| Skill | Use it for |
+|---|---|
+| `machine-gnostics` | The entry point. It routes your request and runs the stages in order: setup, question, intake, cleaning, exploration, split, model, test, verification, report. |
+| `gnostic-setup` | Installs the library and checks it. It also checks that the library still behaves the way the plugin expects. |
+| `gnostic-audit` | One process or several (homogeneity), constant or changing spread (scedasticity), unusual readings, and the gnostic interval pair beside the classical CI. |
+| `gnostic-ml` | Gnostic regression, classification, decision trees, random forests, boosting, clustering and forecasting, each beside its standard counterpart on the same split. |
+| `gnostic-comparison` | Where the two lenses agree and where they differ, and which readings cause the difference. |
+| `gnostic-plots` | The library's own plots, and the error-bar comparison, each with a plain-language reading guide. |
+| `gnostic-report` | A report in Word, PDF or HTML, with the scripts that reproduce every number. |
+| `gnostic-verify` + `gnostic-verifier` agent | An independent check, before release, that every number traces to a run. |
+| `gnostic-fundamentals` | Plain-language explanations of EGDF, ELDF, Z0, fidelity, the scale parameter and the intervals. |
+
+**Ground rules the plugin keeps:**
+- Every number comes from a run.
+- No reading is removed without your written choice.
+- Every fit uses the automatic scale (`S='auto'`) unless you ask for another.
+- The library version and every setting are recorded.
+- Every report ends with a scope note.
+
+## Scripts you can run yourself
+
+The plugin's numbers come from two scripts. They are delivered with each report, so you can run them again without Claude.
+
+```bash
+pip install machinegnostics matplotlib pandas scipy scikit-learn
+
+# Audit: from a raw log to per-process results in one command
+python skills/gnostic-audit/scripts/audit.py --data log.csv --column "TR[K/W]" \
+    --where "Q[W]=40" --where "Te_mean[K]=350" --dedup --group alpha --out audit_out
+
+# Models: gnostic against standard, on the same split, with your tolerance
+python skills/gnostic-ml/scripts/ml_compare.py --data data.csv --task regression --model forest \
+    --x x --y y --test-fraction 0.3 --seed 0 --tolerance 5 --out results
+```
+
+`audit.py` writes `audit.json` and, for each group, the library's EGDF plot and the error-bar comparison. `ml_compare.py` writes the scores, the weights, an agreement table and the plots.
+
+## Built for the latest library
+
+The plugin installs the **latest** `machinegnostics` release. Its smoke test (`skills/gnostic-setup/scripts/verify.py`) also checks the library behaviours the skills depend on, and prints `SAME` or `CHANGED` for each:
+
+```
+[SAME] fit() works in place and returns nothing
+[SAME] regression coefficients come intercept first
+[SAME] LinearRegressor.score fails on held-out readings
+[SAME] classifier weights stay at ones (not stored)
+```
+
+When a new release changes one of these, Claude tests the new behaviour, follows it, and tells you which rule changed. The plugin was tested on version 0.0.8.
+
+## Learn with the book labs
+
+Every chapter of *Machine Gnostics: Small Data, Big Impact* by Nirmal Parmar has a runnable lab and a Colab notebook in **[machinegnostics-book-lab](https://github.com/nirmalparmarphd/machinegnostics-book-lab)**. The plugin's demos and model recipes come from these labs:
+
+- **Chapter 1:** when averages lie
+- **Chapter 9:** gnostic data tests
+- **Chapter 13:** regression
+- **Chapters 15–16:** trees, clustering and forecasting
+- **Chapter 27:** the heat pipe case study
 
 ## Requirements
 
-- Python 3.9 or newer. The library declares `Requires-Python >=3.9`.
-- `machinegnostics` 0.0.8 is the tested version. The plugin installs the latest release unless you ask for a specific version, and it tells you which version it installed.
-- For the report script: `numpy`, `pandas`, `matplotlib`, `scipy`.
-- For the model comparison (`gnostic-ml` script): `scikit-learn`, `pandas`, `matplotlib`, `numpy`. The standard models come from scikit-learn.
-
-## Scale
-
-Every fit uses `S = 'auto'`. Fixed scale values are optional zoom views, used only when you ask for them.
-
-## Official resources
-
-- Documentation with code examples: https://docs.machinegnostics.com
-- Tutorials: https://github.com/MachineGnostics/machinegnostics/tree/main/tutorials
-- Library source: https://github.com/MachineGnostics/machinegnostics
-- Book labs (one per chapter, runnable in Colab): https://github.com/nirmalparmarphd/machinegnostics-book-lab
-- Contact for questions the plugin does not cover: info@machinegnostics.com
+- Python 3.9 or newer (3.11 recommended).
+- `machinegnostics` with `matplotlib`. Claude installs both.
+- For the scripts: `numpy`, `pandas`, `scipy`, `scikit-learn`.
+- Optional, for Word and PDF reports: `pandoc` and LibreOffice. Without them, Claude uses its own document tools or delivers HTML.
+- Deep learning, MLflow deployment and monitoring are outside version 0.1.
 
 ## Scope
 
 This plugin performs the analysis only. It computes gnostic and statistical results from the data you supply. What those results mean for your process, product or decision is for a subject matter expert to judge. The plugin does not replace domain expertise or professional review, particularly in medicine, engineering, finance and other regulated fields.
 
-## Development notes
+## Development
 
-- Test folders and test data are kept out of the repository (see `.gitignore`) and out of the package. They are used to test the plugin, not as plugin content.
+```
+.claude-plugin/   plugin.json, marketplace.json
+skills/           nine skills; scripts in skills/*/scripts
+agents/           gnostic-verifier
+docs/             README figure
+```
+
+- Work on `dev`. `main` holds releases.
+- Validate before a release: `claude plugin validate .`
+- The tests are kept on the maintainer's machine, not in the repository. They check that `audit.py` reproduces the chapter 27 lab, and that the demo and recipe labs still print the book's output on the installed library. Re-run them on every library release.
+
+## Resources and contact
+
+- Documentation: https://docs.machinegnostics.com
+- Library: https://github.com/MachineGnostics/machinegnostics
+- Website: https://www.machinegnostics.com
+- Questions the plugin does not cover: info@machinegnostics.com
+
+## Licence
+
+GPL-3.0-only, the same licence as the Machine Gnostics library. See [LICENSE](LICENSE).

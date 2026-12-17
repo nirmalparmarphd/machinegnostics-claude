@@ -237,7 +237,7 @@ def main(argv=None):
         dropped = int(col.isna().sum())
         if dropped:
             print(f"note: {dropped} non-numeric or empty value(s) in '{a.column}' were left out")
-        groups = ({k: col[g.index].values for k, g in df.groupby(a.group)} if a.group else {a.column: col.values})
+        groups = ({f"{a.group}={k}": col[g.index].values for k, g in df.groupby(a.group)} if a.group else {a.column: col.values})
     else:
         p.error("give --values, or --data with --column")
 
