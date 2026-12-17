@@ -12,7 +12,7 @@
       "name": "machinegnostics",
       "source": "./",
       "description": "Run gnostic analyses on your data: data checks, intervals, models beside their classical counterparts, and a report with the script that reproduces it.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "license": "GPL-3.0-only",
       "homepage": "https://docs.machinegnostics.com",
       "repository": "https://github.com/nirmalparmarphd/machinegnostics-claude",

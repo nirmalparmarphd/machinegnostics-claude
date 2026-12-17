@@ -1,6 +1,6 @@
 {
   "name": "machinegnostics",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Machine Gnostics for Claude: verify the machinegnostics Python library, pick the right gnostic procedure, run it, and deliver a gnostic-format report with plots and a classical comparison.",
   "author": {
     "name": "Nirmal Parmar",
