@@ -11,7 +11,7 @@ Version 0.1.0 (local development, not yet published). Licence: GPL-3.0-only.
 - `gnostic-fundamentals`: the concepts behind gnostic analysis (EGDF, ELDF, Z0, intervals).
 - `gnostic-audit`: homogeneity, scedasticity and outlier groups, with the paired gnostic intervals.
 - `gnostic-plots`: library plots and the error-bar comparison plot.
-- `gnostic-report`: the report (Docs, PDF or HTML) and the `analysis_<name>.py` script that reproduces it.
+- `gnostic-report`: the report (Word, PDF or HTML) and the `analysis_<name>.py` script that reproduces it.
 - `gnostic-ml`: gnostic models for regression and classification.
 - `gnostic-comparison`: gnostic and classical results side by side, with the agreement tolerance set by the user.
 - `gnostic-verify`: the verification checklist and the release verdict.

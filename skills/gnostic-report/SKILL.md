@@ -10,7 +10,7 @@ Every analysis ends with a report in this format, unless the user asks for anoth
 ## Theme
 
 - Light theme by default. Switch to dark only when the user asks for it in their request.
-- Primary colour: teal `#009688`. Accent: cyan `#00BCD4`. Highlight for flagged readings: gold `#F3B53A`. Headings: deep teal `#144C62`.
+- Primary colour: teal `#009688`. Accent: cyan `#00BCD4`. Highlight for readings to examine: gold `#F3B53A`. Headings: deep teal `#144C62`.
 - Heading font: Space Grotesk. Body font: system sans-serif.
 - See `references/theme.md` for the full palette and the dark-theme values.
 
@@ -19,7 +19,7 @@ Every analysis ends with a report in this format, unless the user asks for anoth
 1. **Question.** One or two sentences: what the user wanted to know, and the data used.
 2. **Setup.** Library version, Python version, every parameter (with S='auto' stated), the process filter, data size, and every preprocessing step. If the group has fewer than 4 readings, include the small-dataset warning.
 3. **What the gnostic lens says.** Three to five sentences, written for a reader new to gnostic analysis. Say whether the readings form one process, how the spread behaves, where the typical value (Z0) and the typical range sit, and what the user should decide next. Do not use a term before it is defined.
-4. **Data audit.** Homogeneity result with its scale parameter. Scedasticity plot and verdict, showing the plot only when the data is heteroscedastic. Flagged readings with index, value and weight, always. Any flagged reading that changes a verdict appears in a highlighted block with the reason it matters.
+4. **Data audit.** Homogeneity result with its scale parameter. Scedasticity plot and verdict, showing the plot only when the data is heteroscedastic. Unusual readings (lowest fidelity, outside the typical data interval) with index, value and fidelity, always. Any flagged reading that changes a verdict appears in a highlighted block with the reason it matters.
 5. **Gnostic perspective.** What the weights and distribution show about the structure of the data. For small data, include the paired gnostic interval analysis: a table with the Z0 tolerance interval and the typical data interval, each beside its classical 95% interval, and a sentence on where they agree or differ.
 6. **Model result,** if a model was fitted. Gnostic and classical metrics side by side.
 7. **Classical comparison.** Where the two views agree and where they differ, and why. Use `gnostic-comparison`.
@@ -51,10 +51,10 @@ Every analysis ends with a report in this format, unless the user asks for anoth
    - The user names a format: deliver that format. Supported: Word (editable), PDF (fixed layout for printing or sending), and HTML (one self-contained file with the plots and tables).
    - The user asks to convert an existing report to another format: convert it and keep the same numbers and structure.
    - Light theme by default, always. Use the dark theme only when the user asks for it.
-2. Generate a separate Python script, `analysis_<name>.py`, from `references/script-template.py`. It reproduces every number and plot in the report, so a user can copy it and run it locally.
-3. Fill in the placeholders: library version, process filter, scale parameters, and the value column. Remove any branch the analysis does not use.
-4. Run the script in the sandbox before delivery, on the same data. Its printed results must match the report. If they do not, fix the script or the report and run again.
-5. Deliver the script with the report. Include the plots folder, and state the install command in a comment at the top of the script.
+2. Reproduction: copy `gnostic-audit/scripts/audit.py` as `analysis_<name>.py`, and `gnostic-ml/scripts/ml_compare.py` as `models_<name>.py` when models were fitted. Do not write a new script for what these already compute.
+3. At the top of each copy, add a `# Reproduce:` comment with the exact command line used (data file, column, `--where`, `--dedup`, `--group`, and the model settings) and the library version.
+4. Run each copy with that command in the sandbox before delivery. Its printed results must match the report. If they do not, fix the report, or record why, and run again.
+5. Deliver the scripts with the report, with the plots folder. The install command is in each script's header.
 6. Leave library plots in their default style, in the report and in the script. Only the report's text and layout use the theme.
 
 ## Formats

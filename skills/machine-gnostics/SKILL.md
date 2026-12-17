@@ -35,7 +35,7 @@ Run the `gnostic-audit` skill for distributions, homogeneity and bounds. Run sta
 
 ## Stage 4b: Analyst review and follow-up questions
 
-After exploration, read the shape of the local distribution (ELDF with variable scale). Note each peak, each valley, and where the spread changes. Interpret them with the subject knowledge the user has given, and write each reading as a candidate explanation, not a conclusion.
+After exploration, read the shape of the local distribution (the ELDF density from `audit.py`, at its default settings). Note each peak, each valley, and where the spread changes. Interpret them with the subject knowledge the user has given, and write each reading as a candidate explanation, not a conclusion.
 
 Where an observation needs domain knowledge to explain, create a follow-up question card before modelling. Ask about the process, the conditions, or what a peak or valley would mean in practice. Do not start modelling until the card is answered, or the user says to proceed without it. Record the answers in the report.
 
