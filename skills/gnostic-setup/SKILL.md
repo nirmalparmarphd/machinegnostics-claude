@@ -13,9 +13,10 @@ Confirm the library is installed and working before any analysis. Install the la
 2. Check whether `machinegnostics` is installed, and which version.
 3. **Choose the version.**
    - If the user named a version, install that version.
-   - Otherwise install the latest release: `pip install --upgrade machinegnostics`.
+   - Otherwise install the latest release: `pip install --upgrade machinegnostics matplotlib`. Version 0.0.8 does not import without matplotlib and does not install it itself.
    - Tell the user which package and version will be installed before running the command.
-4. Run `python3 scripts/verify.py` from this skill's folder. It checks the import, reports the version, and runs a smoke test on a distribution function and on linear regression. Each check prints PASS or FAIL.
+4. Run `python3 scripts/verify.py` from this skill's folder. It checks the import, reports the version, and runs a smoke test on a distribution function, linear regression and the audit classes. Each check prints PASS or FAIL.
+   - It then checks the library behaviours the skills were written against (version 0.0.8). Each prints SAME or CHANGED. A CHANGED line is not a failure: a newer release behaves differently, and the rule it names may no longer hold. Before using that rule, test the new behaviour, follow what the library does now, and tell the user which rule changed and how. Record it in the report.
 5. If the import fails, create a virtual environment (`python3 -m venv .mg-env`), activate it, and install again. Then run the verify script.
 6. If a check fails, report the exact error message. Do not guess a fix.
 7. When everything passes, tell the user in one line: library version, Python version, and that the smoke test passed. Record the version for the report.

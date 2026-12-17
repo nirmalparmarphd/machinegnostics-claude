@@ -1,6 +1,6 @@
 # Models reference
 
-Each entry follows the book's six-part layout: basic model, gnostic core, the mathematics in brief, when to use it, a basic example, and the sample outcome. The class names, arguments and attributes below were checked against the installed version, machinegnostics 0.0.8.
+Each entry follows the same six-part layout: basic model, gnostic core, the mathematics in brief, when to use it, a basic example, and the sample outcome. The class names, arguments and attributes below were checked against the installed version, machinegnostics 0.0.8.
 
 ## Installed interface (version 0.0.8, checked)
 
@@ -37,9 +37,8 @@ Notes:
 6. **Sample outcome.** On the two-class lab (120 readings, seed 42, test fraction 0.3) the standard test accuracy is 88.9% and the gnostic accuracy is 94.4%. On the three-class lab both reach 97.8%. The lab's data were generated for testing and are not plugin content.
 
 Notes:
-- **Book logic is the specification for classifiers.** Each round, a reading's weight is the latest round's normalised gnostic factor. Earlier rounds are not carried forward (Chapter 14.2).
-- **The installed library does not store classifier weights (version 0.0.8, checked).** `model.weights` keeps the starting values of ones for both `LogisticRegressor` and `MulticlassClassifier`, and `params` holds no iteration history. A fix exists as a patch that stores the latest round's weights. Until the library ships that fix, the plugin reports classifier weights as unavailable, and gives the reason in the report.
-- **Book and source.** Chapter 14.2 describes the classifier as using only the current iteration's factor. In this source, the classifier does not store weights, so that description cannot be checked from `model.weights`. Resolve this with the library author before the report describes the classifier's weights.
+- **Classifier weights, by design.** Each round, a reading's weight is the latest round's normalised gnostic factor. Earlier rounds are not carried forward.
+- **Version 0.0.8 does not store classifier weights.** `model.weights` keeps the starting values of ones for both `LogisticRegressor` and `MulticlassClassifier`, and `params` holds no iteration history. The plugin reports classifier weights as unavailable and gives the reason in the report. `gnostic-setup`'s `verify.py` prints CHANGED when a release starts storing them; then read them from `model.weights`.
 - Always score on readings the model has not seen.
 
 ## Metrics to report
@@ -47,3 +46,56 @@ Notes:
 - Regression: R² (the same formula for both models) and mean squared error on the test readings.
 - Classification: accuracy, and the confusion matrix, on the test readings.
 - Both: the gnostic weights of the training readings, with the lowest and highest named, or the statement that they are unavailable.
+
+## Trees, forests and boosting
+
+`GnosticDecisionTreeRegressor/Classifier`, `GnosticRandomForestRegressor/Classifier`, `GnosticBoostingRegressor/Classifier`. Each takes `gnostic_weights` (True by default), `max_depth`, `random_state`, `scale='auto'`; forests and boosting also take `n_estimators`.
+
+- **Comparison:** the same model with `gnostic_weights=False` is the standard lens. `ml_compare.py --model tree|forest|boosting` fits both on the same split.
+- **Weights:** `model.weights` holds one weight per training reading. They are not normalised to sum to one. Planted spikes get weights near zero (tested on 0.0.8).
+- **Worked example:** chapter 15 lab, https://github.com/nirmalparmarphd/machinegnostics-book-lab/tree/main/examples/ch15_trees_boosting_and_forests. On a sine curve with eight spikes, the gap from the true curve (RMSE) falls from 0.462 to 0.099 for the forest and from 0.809 to 0.100 for boosting when the weights are switched on.
+
+## Clustering (recipe, tested in the chapter 16 lab)
+
+```python
+from machinegnostics.models import KMeansClustering, GnosticLocalClustering
+from sklearn.cluster import KMeans
+
+# number of groups known: compare with scikit-learn on the same readings
+std = KMeans(n_clusters=k, n_init=10, random_state=seed).fit(X)
+best = None
+for start in range(10):                       # ten random starts, keep the tightest
+    np.random.seed(start)
+    km = KMeansClustering(n_clusters=k); km.fit(X)
+    c = np.asarray(km.centroids)
+    inertia = np.sum(np.min(np.linalg.norm(X[:, None] - c[None], axis=2), axis=1) ** 2)
+    if best is None or inertia < best[0]:
+        best = (inertia, c)
+
+# one variable, number of groups not given: scan the scale, then fix it
+scan = GnosticLocalClustering(auto_S=False); scan.fit(z)        # S from 0.1 to 2.0
+print(list(zip(scan.results["S"], scan.results["n_clusters"])))
+local = GnosticLocalClustering(start_S=S, end_S=S, auto_S=False); local.fit(z)
+labels = np.asarray(local.predict(z)).ravel().astype(int)
+print(local.cluster_boundaries, np.ravel(local.centroids))
+```
+
+- Report the centres from both lenses, the group sizes, and, for the scan, the number of groups at each scale. A number of groups that holds over a wide range of S is the stable answer; say which range.
+- The scan is the one place where a range of S is part of the method. The final fit states the S it used.
+- Real data: chapter 31 lab (penguins), https://github.com/nirmalparmarphd/machinegnostics-book-lab/tree/main/examples/ch31_clustering_three_species_of_penguin.
+
+## Forecasting (recipe, tested in the chapter 16 lab)
+
+```python
+from machinegnostics.models import AutoRegressor, SARIMA
+train, test = y[:-h], y[-h:]                  # keep time order; the last h readings are the test
+ar = AutoRegressor(lags=p); ar.fit(train)
+f_gn = np.asarray(ar.predict(steps=h)).ravel()
+sar = SARIMA(order=(1, 0, 0), seasonal_order=(1, 0, 0, period)); sar.fit(train)
+f_sar = np.asarray(sar.predict(steps=h)).ravel()
+# standard lens: least-squares autoregression with the same lags (see the chapter 16 lab), or statsmodels
+```
+
+- Never shuffle a series. The test is the last part of the series, scored once.
+- Report the forecast error (RMSE) of each lens on the test readings, and plot the series with both forecasts.
+- Real data: chapter 32 lab (shampoo sales), https://github.com/nirmalparmarphd/machinegnostics-book-lab/tree/main/examples/ch32_forecasting_three_years_of_shampoo_sales.

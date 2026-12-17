@@ -5,6 +5,9 @@ Usage:
       --test-fraction 0.3 --seed 42 --tolerance 2 --out results
   python ml_compare.py --data data.csv --task classification --x f1,f2 --y label \
       --test-fraction 0.3 --seed 42 --tolerance 2 --out results
+  python ml_compare.py --data data.csv --task regression --model forest --max-depth 4 --n-estimators 50 \
+      --x x --y y --test-fraction 0.3 --seed 0 --tolerance 5 --out results
+Install: pip install machinegnostics matplotlib pandas scikit-learn
 
 --test-fraction, --seed and --tolerance are required because the user sets them before the fit.
 --tolerance is a percentage for coefficients, predictions and error; for classification it is in
@@ -199,10 +202,92 @@ def classification(df, xcols, ycol, args, out):
         fig.tight_layout(); fig.savefig(out / "decision_boundary.png", dpi=150); plt.close("all")
 
 
+TREES = {("regression", "tree"): "GnosticDecisionTreeRegressor",
+         ("regression", "forest"): "GnosticRandomForestRegressor",
+         ("regression", "boosting"): "GnosticBoostingRegressor",
+         ("classification", "tree"): "GnosticDecisionTreeClassifier",
+         ("classification", "forest"): "GnosticRandomForestClassifier",
+         ("classification", "boosting"): "GnosticBoostingClassifier"}
+
+
+def trees(df, xcols, ycol, args, out):
+    """Tree, forest or boosting: the same model with gnostic weights off (standard) and on (gnostic)."""
+    X = df[xcols].to_numpy(float)
+    y = df[ycol].to_numpy(float if args.task == "regression" else object)
+    ids = df.index.to_numpy()
+    strat = y if args.task == "classification" else None
+    Xtr, Xte, ytr, yte, itr, ite = train_test_split(X, y, ids, test_size=args.test_fraction,
+                                                    random_state=args.seed, stratify=strat)
+    print(f"split: {len(ytr)} training readings, {len(yte)} test readings (seed {args.seed}"
+          f"{', stratified' if strat is not None else ''})")
+    if len(ytr) < 2 or len(yte) < 1:
+        raise SystemExit("STOP: too few readings for a training set of at least 2 and a test set of at least 1; collect more readings")
+
+    cls = getattr(models, TREES[(args.task, args.model)])
+    settings = {"random_state": args.seed}
+    if args.max_depth is not None:
+        settings["max_depth"] = args.max_depth
+    if args.n_estimators is not None and args.model != "tree":
+        settings["n_estimators"] = args.n_estimators
+    fits = {}
+    for label, on in (("standard", False), ("gnostic", True)):
+        m = cls(gnostic_weights=on, scale="auto", **settings)
+        m.fit(Xtr, ytr)
+        fits[label] = m
+    print(f"parameters: {cls.__name__} {settings}, scale='auto'; standard = gnostic_weights=False, gnostic = gnostic_weights=True")
+
+    pred = {k: np.asarray(m.predict(Xte)).ravel() for k, m in fits.items()}
+    if args.task == "regression":
+        pred = {k: v.astype(float) for k, v in pred.items()}
+        print("\nTest-set scores (same readings, same formulas for both models)")
+        print("  model       R2 (classical)   R2 (robust, unit weights)   MSE")
+        for k, p in pred.items():
+            print(f"  {k:10s}  {r2_score(yte, p):14.6f}   {float(robr2(yte, p)):22.6f}   {mean_squared_error(yte, p):.6f}")
+        s, g = mean_squared_error(yte, pred["standard"]), mean_squared_error(yte, pred["gnostic"])
+        d, ok = rel_pct(g, s), rel_pct(g, s) <= args.tolerance
+        print(f"\nagreement within {args.tolerance}%: test MSE standard {s:.6f}, gnostic {g:.6f}, diff {d:.3f}%, "
+              f"{'within' if ok else 'outside'}")
+        row = {"measure": "test MSE", "standard": s, "gnostic": g, "diff_pct": d, "within_tolerance": ok}
+    else:
+        s, g = accuracy_score(yte, pred["standard"]), accuracy_score(yte, pred["gnostic"])
+        labels = np.unique(y)
+        print(f"\nTest-set accuracy: standard {s:.4f}   gnostic {g:.4f}")
+        for k in pred:
+            print(f"  {k} confusion (rows true, cols predicted), labels {labels.tolist()}")
+            print(confusion_matrix(yte, pred[k], labels=labels))
+        d = (g - s) * 100.0
+        ok = abs(d) <= args.tolerance
+        print(f"\nagreement within {args.tolerance} percentage points: accuracy difference {d:.2f} points, "
+              f"{'within' if ok else 'outside'}")
+        row = {"measure": "test accuracy", "standard": s, "gnostic": g, "diff_points": d, "within_tolerance": ok}
+    pd.DataFrame([row]).to_csv(out / "comparison_summary.csv", index=False)
+
+    w = np.asarray(getattr(fits["gnostic"], "weights", np.ones(len(ytr))), dtype=float).ravel()
+    if len(w) == len(ytr) and not np.allclose(w, w[0]):
+        name_readings(itr, Xtr, w, "gnostic weights")
+    else:
+        print("\ngnostic weights: not available per training reading for this model in this library version")
+
+    if args.task == "regression" and len(xcols) == 1:
+        xs = np.linspace(X[:, 0].min(), X[:, 0].max(), 300).reshape(-1, 1)
+        fig, ax = plt.subplots(figsize=(7, 4.2))
+        ax.scatter(Xtr[:, 0], ytr, s=18, color="#9E9E9E", label="training")
+        ax.scatter(Xte[:, 0], yte, s=24, color="#144C62", label="test")
+        ax.plot(xs[:, 0], np.asarray(fits["standard"].predict(xs)).ravel(), color="#F3B53A", label="weights off")
+        ax.plot(xs[:, 0], np.asarray(fits["gnostic"].predict(xs)).ravel(), color="#009688", label="gnostic weights on")
+        ax.set_xlabel(xcols[0]); ax.set_ylabel(ycol); ax.legend(fontsize=8); ax.set_title(f"{cls.__name__}: fit")
+        fig.tight_layout(); fig.savefig(out / "fit.png", dpi=150); plt.close("all")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--data", required=True)
     p.add_argument("--task", choices=["regression", "classification"], required=True)
+    p.add_argument("--model", choices=["linear", "tree", "forest", "boosting"], default="linear",
+                   help="linear: LinearRegressor/LogisticRegressor against scikit-learn; "
+                        "tree/forest/boosting: the gnostic model with gnostic weights off and on")
+    p.add_argument("--max-depth", type=int, default=None)
+    p.add_argument("--n-estimators", type=int, default=None)
     p.add_argument("--x", required=True, help="input column(s), comma-separated")
     p.add_argument("--y", required=True, help="target column")
     p.add_argument("--test-fraction", type=float, required=True)
@@ -224,7 +309,9 @@ def main():
     print(f"{len(df)} readings used")
     if len(df) < 4:
         print("WARNING: the dataset is too small (fewer than 4 data points); results may not be reliable")
-    if args.task == "regression":
+    if args.model != "linear":
+        trees(df, xcols, args.y, args, out)
+    elif args.task == "regression":
         regression(df, xcols, args.y, args, out)
     else:
         classification(df, xcols, args.y, args, out)

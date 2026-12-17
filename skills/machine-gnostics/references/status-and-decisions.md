@@ -47,7 +47,7 @@ These are the only decision sets the plugin uses. Each has the recommended optio
 | `repeated_rows` | Stage 3: repeated rows found | Keep as separate readings (recommended); Drop the repeats |
 | `homogeneity_failed` | Stage 4: the readings are not one process | Fit each group separately (recommended); Show me how to group the readings |
 | `cluster_round` | Stage 4, audit loop, each round (at most 5) | Remove the outlier group and check again (recommended); Stop and keep all readings |
-| `report_format` | Stage 9 | Word document (recommended); PDF; HTML dashboard |
+| `report_format` | Stage 9 | Word document (recommended); PDF; HTML page |
 | `verify` | Stage 8, before the report | Run the separate verifier (recommended); Stop and do not report yet |
 
 Free-text decisions, asked as questions, not buttons:

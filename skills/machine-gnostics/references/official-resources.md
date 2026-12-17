@@ -5,6 +5,7 @@ Use these when a question is not covered by this plugin.
 - **Documentation, with code examples:** https://docs.machinegnostics.com (redirects to the latest version)
 - **Tutorials:** https://github.com/MachineGnostics/machinegnostics/tree/main/tutorials
 - **Library source:** https://github.com/MachineGnostics/machinegnostics
+- **Book labs, one per chapter, with Colab notebooks:** https://github.com/nirmalparmarphd/machinegnostics-book-lab (checked with library 0.0.8)
 - **Website:** https://www.machinegnostics.com
 - **Contact page:** https://machinegnostics.com/contact/
 - **Email for general inquiries, business and technical questions:** info@machinegnostics.com (listed on the contact page)

@@ -16,7 +16,7 @@ Pick by the question, not by chart type.
 | What shape do the readings have? | Distribution function and density | `EGDF.plot()` |
 | Do the readings come from one process? | Density with its peaks | `DataHomogeneity.plot()` |
 | Does the spread change with level? | Spread across levels, shown only when heteroscedastic | `DataScedasticity` output, plotted by this skill |
-| Which readings are unusual? | Flagged readings on the distribution | `DataMembership.plot()` |
+| Which readings are unusual? | Readings on the distribution, lowest fidelity marked | `EGDF.plot()`, marked by this skill |
 | How much does each reading count? | Weight per reading | Bar chart, this skill |
 | Does a model follow the structure? | Fit with residuals | Matplotlib, this skill |
 | How do the two lenses compare? | Side-by-side fits and predictions | Matplotlib, this skill |
@@ -24,7 +24,7 @@ Pick by the question, not by chart type.
 
 ## Legend standard
 
-Library plots already use this legend by default, so leave their styling alone. It follows the book's Chapter 8 legend, and a reader who learns it once can read every plot.
+Library plots already use this legend by default, so leave their styling alone. A reader who learns it once can read every plot.
 
 - Blue curve and dots: the fitted distribution function (EGDF, ELDF, QGDF or QLDF), one dot per reading.
 - Red curve and dots: the density, read on the right axis.

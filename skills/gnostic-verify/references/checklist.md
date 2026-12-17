@@ -36,7 +36,7 @@
 ## Figures
 
 - [ ] Scedasticity plot appears only when the verdict is heteroscedastic.
-- [ ] Density and flagged-reading plots appear, each with a reading guide.
+- [ ] Density plot and the unusual readings appear, each with a reading guide.
 - [ ] Library plots keep the library's default style.
 - [ ] Each plot's caption matches the numbers in the report.
 
@@ -50,7 +50,7 @@
 
 - [ ] The scope note appears as the last section.
 - [ ] The small-dataset warning appears when the group has fewer than 4 readings.
-- [ ] Each flagged reading that changes a verdict has its own highlighted block with the reason.
+- [ ] Each unusual reading that changes a verdict has its own highlighted block with the reason.
 - [ ] The plain-language summary matches the verdict.
 
 ## Verdict

@@ -60,6 +60,51 @@ def check_regression():
     return "LinearRegressor fitted and predicted"
 
 
+def check_audit_classes():
+    from machinegnostics import magcal
+    names = ["EGDF", "ELDF", "DataHomogeneity", "DataScedasticity", "DataMembership",
+             "IntervalAnalysis", "DataCluster"]
+    missing = [n for n in names if not hasattr(magcal, n)]
+    if missing:
+        raise ImportError("missing from magcal: " + ", ".join(missing))
+    return "audit classes present"
+
+
+# Behaviours the skills were written against (library 0.0.8). A CHANGED line is not a failure:
+# the library moved on, and the named rule must be re-checked before it is used.
+def behaviours():
+    import numpy as np
+    from machinegnostics.models import LinearRegressor, LogisticRegressor
+
+    X = np.arange(1, 11, dtype=float).reshape(-1, 1)
+    y = 2.0 * X.ravel() + 1.0
+    reg = LinearRegressor()
+    fit_returns_none = reg.fit(X, y) is None
+    intercept_first = np.allclose(np.ravel(reg.coefficients)[:2], [1.0, 2.0], atol=0.05)
+    import logging
+    logging.disable(logging.CRITICAL)  # the expected failure logs an error; it is not one here
+    try:
+        reg.score(X[:5], y[:5])
+        score_fails_off_train = False
+    except Exception:
+        score_fails_off_train = True
+    finally:
+        logging.disable(logging.NOTSET)
+
+    rng = np.random.default_rng(0)
+    Xc = rng.normal(size=(40, 2))
+    clf = LogisticRegressor()
+    clf.fit(Xc, (Xc[:, 0] > 0).astype(int))
+    clf_weights_ones = np.allclose(np.asarray(clf.weights, float), 1.0)
+
+    return [
+        ("fit() works in place and returns nothing", fit_returns_none, "gnostic-ml SKILL.md, Procedure 3"),
+        ("regression coefficients come intercept first", intercept_first, "gnostic-ml SKILL.md, Rules"),
+        ("LinearRegressor.score fails on held-out readings", score_fails_off_train, "gnostic-ml SKILL.md, Procedure 4"),
+        ("classifier weights stay at ones (not stored)", clf_weights_ones, "gnostic-ml references/models.md, Classification notes"),
+    ]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", default=None, help="expected library version")
@@ -70,6 +115,7 @@ def main():
     check("library version", lambda: check_version(args.version))
     check("distribution function (EGDF)", check_distribution_function)
     check("linear regression", check_regression)
+    check("audit classes", check_audit_classes)
 
     failed = 0
     for name, ok, detail in results:
@@ -80,7 +126,18 @@ def main():
     if failed:
         print(f"\n{failed} check(s) failed. Report the messages above; do not guess a fix.")
         return 1
-    print("\nAll checks passed.")
+
+    print("\nBehaviours the skills assume (written against 0.0.8):")
+    changed = 0
+    try:
+        for name, same, rule in behaviours():
+            print(f"[{'SAME' if same else 'CHANGED'}] {name}" + ("" if same else f" -> re-check {rule}"))
+            changed += not same
+    except Exception as exc:
+        print(f"[CHANGED] behaviour checks could not run: {type(exc).__name__}: {exc}")
+        changed += 1
+
+    print("\nAll checks passed." + (f" {changed} behaviour(s) changed: re-check the rules named above." if changed else ""))
     return 0
 
 

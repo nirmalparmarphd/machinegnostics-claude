@@ -20,11 +20,11 @@ Each entry gives the axes, what to look for, and a caption template. Fill in the
 - **Look for:** a flat line means constant spread. A line that climbs or falls means spread changes with level.
 - **Caption:** "The scale parameter changes with level, so the spread is not constant. A single scale would under-weight readings in the noisy region."
 
-## 4. Flagged readings
+## 4. Unusual readings
 
 - **Axes:** data value (x), distribution function or density (y).
-- **Look for:** flagged readings sitting outside the data bounds.
-- **Caption:** "{n} reading(s) flagged, at values {list}. They are kept, with weights {weights}."
+- **Look for:** the readings with the lowest fidelity, and the readings outside the typical data interval.
+- **Caption:** "{n} reading(s) to examine, at values {list}, with fidelity {fidelity}. They are kept."
 
 ## 5. Weight per reading
 

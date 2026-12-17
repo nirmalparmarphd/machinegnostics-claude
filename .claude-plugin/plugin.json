@@ -1,11 +1,22 @@
 {
-  "name": "machinegnostics-claude",
+  "name": "machinegnostics",
   "version": "0.1.0",
   "description": "Machine Gnostics for Claude: verify the machinegnostics Python library, pick the right gnostic procedure, run it, and deliver a gnostic-format report with plots and a classical comparison.",
   "author": {
-    "name": "Machine Gnostics"
+    "name": "Nirmal Parmar",
+    "url": "https://github.com/nirmalparmarphd"
   },
   "homepage": "https://docs.machinegnostics.com",
   "license": "GPL-3.0-only",
-  "keywords": ["machine-gnostics", "robust-statistics", "data-analysis", "machine-learning", "outliers", "homogeneity", "mathematical-gnostics"]
+  "keywords": [
+    "machine-gnostics",
+    "robust-statistics",
+    "data-analysis",
+    "machine-learning",
+    "outliers",
+    "homogeneity",
+    "mathematical-gnostics"
+  ],
+  "repository": "https://github.com/nirmalparmarphd/machinegnostics-claude",
+  "icon": "./.claude-plugin/icon.png"
 }

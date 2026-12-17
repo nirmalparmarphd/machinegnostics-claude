@@ -31,7 +31,7 @@ Each entry gives a plain meaning and the library entry point. Confirm names agai
 - The OSSConf 2026 paper on Machine Gnostics, which is public. Cite it for the overview and the architecture.
 - The library documentation at docs.machinegnostics.com, which is public. Cite it for usage.
 - Pavel Kovanic's *Mathematical Gnostics*, the public foundation text. Cite it for the mathematical basis.
-- The unpublished book by Nirmal Parmar. Do not cite it in the public plugin until it is published. Its chapter numbers may be used only in internal notes.
+- The book labs of *Machine Gnostics: Small Data, Big Impact* by Nirmal Parmar, public at https://github.com/nirmalparmarphd/machinegnostics-book-lab. Cite a chapter's lab or notebook by its link when a worked example helps. Do not quote the book's text until the book is published.
 
 ## Questions to ask the user
 
@@ -59,6 +59,6 @@ Each entry gives a plain meaning and the library entry point. Confirm names agai
 - `ELDF` with `varS=True` gives each reading its own scale parameter. No reading goes below `minimum_varS` (default 0.1). With `varS=False`, every reading uses one constant scale.
 - If the variable scale is the same for every reading, the data is homoscedastic. If the scale differs between readings, the data is heteroscedastic.
 - Each reading keeps its own value. Do not force one scale on all readings, and do not transform the data to make the scale constant. Both count as violating the data.
-- The book's advice: decide between the two by checking which version gives the better fit, and let the data decide. The `EGDF` function also makes an automatic choice of this setting.
+- Decide between the two by checking which version gives the better fit, and let the data decide. The `EGDF` function also makes an automatic choice of this setting.
 - The report states which version was used, the minimum scale, and the reason.
 
