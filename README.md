@@ -23,30 +23,84 @@ This plugin puts that method one message away, and always reports it **beside** 
 
 ## Install
 
+The repository link is all you need: **`https://github.com/nirmalparmarphd/machinegnostics-claude`**, or its short form `nirmalparmarphd/machinegnostics-claude`. Paste it in one of the places below. Pasting it into an ordinary chat message does not install anything.
+
 ### Claude app: claude.ai, desktop chat or Cowork
 
-1. Open **[claude.ai/customize/plugins](https://claude.ai/customize/plugins)** (or **Customize → Plugins** in the desktop app).
-2. Click **Add → Add marketplace** and enter `nirmalparmarphd/machinegnostics-claude`.
-3. Install **machinegnostics** from that marketplace.
+1. Open **[claude.ai/customize/plugins](https://claude.ai/customize/plugins)** (in the desktop app: **Customize → Plugins**).
+2. Click **Add → Add marketplace** and paste the repository link.
+3. Install **machinegnostics** from the list.
 
-### Claude Code: terminal, IDE or the desktop Code tab
+**Or upload it as a file:** on the repository page click **Code → Download ZIP**, then in **Customize → Plugins** choose **Add → Upload plugin** and pick the zip.
 
-In a Claude Code session:
+### Claude Code: terminal or IDE
+
+Paste the link into one of these, inside a Claude Code session:
+
+```
+/plugin install https://github.com/nirmalparmarphd/machinegnostics-claude
+```
+
+That single command needs Claude Code 2.1.337 or later. On any version, use the two-step form:
 
 ```
 /plugin marketplace add nirmalparmarphd/machinegnostics-claude
 /plugin install machinegnostics@machinegnostics
 ```
 
-On Claude Code 2.1.275 or later you can do it in one step: `/plugin install machinegnostics --marketplace nirmalparmarphd/machinegnostics-claude`. In the desktop Code tab, click **+** next to the prompt box, then **Add plugins**.
+Or type `/plugin`, open **Marketplaces**, add the link, and install **machinegnostics** from **Discover**.
+
+From a shell instead of a session:
+
+```
+claude plugin marketplace add nirmalparmarphd/machinegnostics-claude
+claude plugin install machinegnostics@machinegnostics --scope user
+```
+
+### Claude desktop app: Code tab
+
+Add the marketplace once from Claude Code (above). Then, in the Code tab, click **+** next to the prompt box, then **Add plugins**, and install **machinegnostics**. A plugin installed for your user in Claude Code also appears here.
+
+### For a project or a team (Claude Code)
+
+To offer the plugin to everyone who works in a repository, add this to the repository's `.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "machinegnostics": {
+      "source": { "source": "github", "repo": "nirmalparmarphd/machinegnostics-claude" }
+    }
+  },
+  "enabledPlugins": {
+    "machinegnostics@machinegnostics": true
+  }
+}
+```
+
+Each person accepts the trust prompt when they open the project, then runs `claude plugin install machinegnostics@machinegnostics --scope project` once.
+
+### Try it without installing (Claude Code)
+
+```
+git clone https://github.com/nirmalparmarphd/machinegnostics-claude
+claude --plugin-dir ./machinegnostics-claude
+```
+
+The plugin is loaded for that session only.
 
 ### First use
 
-On first use Claude installs the latest `machinegnostics` release (with `matplotlib`) and runs a short self-test. It tells you what it will install before it installs it. Your data stays where you put it: in your Claude session, or on your machine in Claude Code.
+On first use Claude installs the latest `machinegnostics` release (with `matplotlib`) and runs a short self-test. It tells you what it will install before it installs it.
 
 ### Updates
 
-New versions arrive through the marketplace. In Claude Code, run `/plugin marketplace update machinegnostics` to fetch the latest.
+- **Claude app:** updates arrive through the marketplace you added.
+- **Claude Code:** run `/plugin marketplace update machinegnostics`, then `/reload-plugins`. To update automatically, open `/plugin` → **Marketplaces** → **machinegnostics**, and turn on auto-update.
+
+### Uninstall
+
+In the Claude app, remove it in **Customize → Plugins**. In Claude Code, run `/plugin uninstall machinegnostics@machinegnostics`.
 
 ## Your first five minutes
 
