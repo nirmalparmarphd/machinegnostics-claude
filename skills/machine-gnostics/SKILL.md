@@ -7,6 +7,8 @@ description: Use this skill for any Machine Gnostics request about analysing dat
 
 You run the work for the user. Decide the path first, then run each stage in order. Do not skip a stage. Each stage records what it did, so the report can show it.
 
+**Quick look.** When the user only wants a first view of their data, or picks "Quick look" from the start menu, run the quick look in `references/quick-actions.md` instead of the stages: one short question, `audit.py`, a plain-language summary. It is not a report. Offer the full analysis at its end.
+
 ## Stage 0: Setup
 
 Run the `gnostic-setup` skill if it has not run in this session. It installs the latest library version unless the user names one. Do not analyse anything until the library imports and the smoke test passes. Record the library version.

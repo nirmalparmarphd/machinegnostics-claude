@@ -12,12 +12,24 @@ The user should be able to run an analysis by clicking. Typing is for what only 
 
 ## Start menu (first message of a session)
 
-1. Analyse my data file (recommended)
-2. Check my data before analysing
+1. Quick look at my data (recommended)
+2. Full analysis with a report
 3. Learn with a demo from the book labs
 4. Compare gnostic with statistics
 
-Choice 1 asks the user to attach the file. Choice 2 runs intake and audit only. Choice 3 runs a demo (below) and explains it with `gnostic-fundamentals`. Choice 4 uses `gnostic-comparison`.
+Choice 1 runs the quick look (below). Choice 2 asks the user to attach the file and runs the stages in order. Choice 3 runs a demo (below) and explains it with `gnostic-fundamentals`. Choice 4 uses `gnostic-comparison`.
+
+## Quick look: first result in a few minutes
+
+For a user who wants to see what the gnostic lens says before committing to a full analysis.
+
+1. Ask the user to attach the file. Run `gnostic-setup` if it has not run.
+2. Ask one card, at most two questions: which column holds the readings, and which column (if any) identifies the process or group. Skip a question the file answers on its own.
+3. Run `gnostic-audit/scripts/audit.py` with those columns.
+4. Reply with the plain-language summary (see the manager's Stage 9), the error-bar plot, and a short table: readings, mean and 95% CI of the mean, Z0, the tolerance and typical data intervals, one process or not. Define each term the first time it is used.
+5. Offer: Full analysis with a report (recommended); Look at another column; Explain a result in plain words.
+
+The quick look writes no state file and no report, and runs no verifier. It says so in one line: "This is a quick look. A full analysis adds the data checks, a report and an independent verification."
 
 ## Demo: the book labs
 
