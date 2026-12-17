@@ -1,6 +1,6 @@
 # Models reference
 
-Each entry follows the book's six-part layout: basic model, gnostic core, the mathematics in brief, when to use it, a basic example, and the sample outcome. The class names, arguments and attributes below were checked against the installed version, machinegnostics 0.0.8.
+Each entry follows the same six-part layout: basic model, gnostic core, the mathematics in brief, when to use it, a basic example, and the sample outcome. The class names, arguments and attributes below were checked against the installed version, machinegnostics 0.0.8.
 
 ## Installed interface (version 0.0.8, checked)
 
@@ -37,9 +37,8 @@ Notes:
 6. **Sample outcome.** On the two-class lab (120 readings, seed 42, test fraction 0.3) the standard test accuracy is 88.9% and the gnostic accuracy is 94.4%. On the three-class lab both reach 97.8%. The lab's data were generated for testing and are not plugin content.
 
 Notes:
-- **Book logic is the specification for classifiers.** Each round, a reading's weight is the latest round's normalised gnostic factor. Earlier rounds are not carried forward (Chapter 14.2).
-- **The installed library does not store classifier weights (version 0.0.8, checked).** `model.weights` keeps the starting values of ones for both `LogisticRegressor` and `MulticlassClassifier`, and `params` holds no iteration history. A fix exists as a patch that stores the latest round's weights. Until the library ships that fix, the plugin reports classifier weights as unavailable, and gives the reason in the report.
-- **Book and source.** Chapter 14.2 describes the classifier as using only the current iteration's factor. In this source, the classifier does not store weights, so that description cannot be checked from `model.weights`. Resolve this with the library author before the report describes the classifier's weights.
+- **Classifier weights, by design.** Each round, a reading's weight is the latest round's normalised gnostic factor. Earlier rounds are not carried forward.
+- **Version 0.0.8 does not store classifier weights.** `model.weights` keeps the starting values of ones for both `LogisticRegressor` and `MulticlassClassifier`, and `params` holds no iteration history. The plugin reports classifier weights as unavailable and gives the reason in the report. `gnostic-setup`'s `verify.py` prints CHANGED when a release starts storing them; then read them from `model.weights`.
 - Always score on readings the model has not seen.
 
 ## Metrics to report

@@ -12,7 +12,6 @@ Every analysis ends with a report in this format, unless the user asks for anoth
 - Light theme by default. Switch to dark only when the user asks for it in their request.
 - Primary colour: teal `#009688`. Accent: cyan `#00BCD4`. Highlight for flagged readings: gold `#F3B53A`. Headings: deep teal `#144C62`.
 - Heading font: Space Grotesk. Body font: system sans-serif.
-- Use the logo at the top of the report. The logo file is `docs/images/logo-square.svg` in the library repo. Confirm with the owner before bundling it in the plugin.
 - See `references/theme.md` for the full palette and the dark-theme values.
 
 ## Report structure
@@ -48,11 +47,10 @@ Every analysis ends with a report in this format, unless the user asks for anoth
 ## Delivery
 
 1. Choose the output format:
-   - No format named: create the report as a Docs artifact. It can be exported to Word, PDF or Google Docs.
-   - The user names a format: deliver that format. Supported: Docs (editable), PDF (fixed layout for printing or sending), and HTML dashboard (interactive, with the plots and tables).
+   - No format named: ask the `report_format` decision. Word is the recommended default.
+   - The user names a format: deliver that format. Supported: Word (editable), PDF (fixed layout for printing or sending), and HTML (one self-contained file with the plots and tables).
    - The user asks to convert an existing report to another format: convert it and keep the same numbers and structure.
    - Light theme by default, always. Use the dark theme only when the user asks for it.
-   - If the format is not clear and it changes the work (for example, a dashboard needs more time), ask the user in a question card before building.
 2. Generate a separate Python script, `analysis_<name>.py`, from `references/script-template.py`. It reproduces every number and plot in the report, so a user can copy it and run it locally.
 3. Fill in the placeholders: library version, process filter, scale parameters, and the value column. Remove any branch the analysis does not use.
 4. Run the script in the sandbox before delivery, on the same data. Its printed results must match the report. If they do not, fix the script or the report and run again.
@@ -61,4 +59,4 @@ Every analysis ends with a report in this format, unless the user asks for anoth
 
 ## Formats
 
-See `references/formats.md`. The default is Docs. Word and HTML are built with pandoc from the same markdown source, and were tested on a sample report.
+See `references/formats.md`. The default is Word. Every format is built from the same markdown source.

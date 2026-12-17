@@ -26,7 +26,7 @@ Use `scale='auto'` for every model in this skill, unless the user asks for a spe
    - `model.score()` for classifiers returns accuracy on the data given, and can be used.
 5. Read the gnostic weights for the training readings. Name the three with the lowest weight and the three with the highest.
    - **Regressors:** read `model.weights`. These are the normalised weights of the last iteration. The per-iteration weights are in `model._history` when `history=True`. Do not describe the final weights as a product over all iterations: this was tested and does not hold in version 0.0.8.
-   - **Classifiers:** follow the book (Chapter 14.2): the weights are the latest round's normalised weights only. In version 0.0.8 `model.weights` keeps the starting values of ones, so the script reports the weights as unavailable. State that in the report, give the reason, and never report the starting values of ones as weights.
+   - **Classifiers:** the weights are the latest round's normalised weights only (see the chapter 14 lab, https://github.com/nirmalparmarphd/machinegnostics-book-lab/tree/main/examples/ch14_classification). In version 0.0.8 `model.weights` keeps the starting values of ones, so the script reports the weights as unavailable. State that in the report, give the reason, and never report the starting values of ones as weights.
 6. Run `gnostic-comparison` on the two fits. Apply the agreement tolerance set before fitting.
 7. Run `gnostic-plots`. Use the fit-with-residuals plot for regression and the decision-boundary plot for classification. The script saves both.
 8. Hand the results to `gnostic-report`. The test-set scores are the numbers reported. Never report a score from training readings as the result.

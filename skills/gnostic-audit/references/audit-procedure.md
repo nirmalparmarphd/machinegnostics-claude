@@ -16,7 +16,7 @@ Check each name and its arguments with `inspect.signature` in the installed vers
 
 1. Fit `EGDF` to the filtered readings.
 2. Run `DataHomogeneity`. The verdict is homogeneous when the density has one maximum over the whole support.
-3. Re-run at a finer scale parameter (for example 0.05). A coarse scale can merge two peaks into one.
+3. The verdict is taken at `S='auto'`. If the user asks to zoom in, re-run at a smaller scale in the range 0.1 to 2: a coarse scale can merge two peaks into one.
 4. Report the number of peaks and the scale parameter used for each run.
 
 ## Scedasticity, step by step

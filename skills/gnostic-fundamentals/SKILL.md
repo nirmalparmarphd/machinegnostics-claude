@@ -21,7 +21,7 @@ Explain the theory simply, then connect it to the library call the user would ma
 3. **No distribution is assumed.** The global and local distribution functions are learned from the readings, so no bell curve is imposed.
 4. **Homogeneity asks whether the readings come from one process.** One peak in the density means one process. More peaks suggest mixed sources.
 5. **Bounds come from the data.** The lower and upper bounds of normality are set by the readings themselves, not by a chosen significance level.
-6. **The local scale parameter sets the resolution.** S_local lies between 0 and 2. It controls how sharply the weights fall off, for ELDF, QLDF and the weights. A coarse scale gives a broad view, and a finer one shows more detail. The global scale S_global belongs to EGDF and QGDF, and is quoted only with them.
+6. **The local scale parameter sets the resolution.** S_local has a practical range of 0.1 to 2. It controls how sharply the weights fall off, for ELDF, QLDF and the weights. A coarse scale gives a broad view, and a finer one shows more detail. The global scale S_global belongs to EGDF and QGDF, and is quoted only with them.
 
 ## Rules
 

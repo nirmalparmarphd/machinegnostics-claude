@@ -24,7 +24,7 @@ Pick by the question, not by chart type.
 
 ## Legend standard
 
-Library plots already use this legend by default, so leave their styling alone. It follows the book's Chapter 8 legend, and a reader who learns it once can read every plot.
+Library plots already use this legend by default, so leave their styling alone. A reader who learns it once can read every plot.
 
 - Blue curve and dots: the fitted distribution function (EGDF, ELDF, QGDF or QLDF), one dot per reading.
 - Red curve and dots: the density, read on the right axis.

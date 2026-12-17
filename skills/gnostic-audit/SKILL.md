@@ -1,6 +1,6 @@
 ---
 name: gnostic-audit
-description: Use this skill before any model is built, or when the user asks to check data quality, test whether readings come from one process, test whether the spread is constant, find outlier groups, or audit a dataset with gnostic tests. It runs the gnostic data tests in the order the book sets, and records a verdict for each.
+description: Use this skill before any model is built, or when the user asks to check data quality, test whether readings come from one process, test whether the spread is constant, find outlier groups, or audit a dataset with gnostic tests. It runs the gnostic data tests in a fixed order, and records a verdict for each.
 ---
 
 # Gnostic audit
@@ -48,12 +48,12 @@ Run them in this order. A model's bounds depend on these verdicts, so do not rea
 | Homogeneous | Homoscedastic | Model with the standard settings |
 | Homogeneous | Heteroscedastic | Proceed with homoscedastic settings (one constant scale), and report the heteroscedastic verdict as a finding |
 | Not homogeneous | Heteroscedastic | Extract the main data cluster and repeat the audit on it. Repeat until a homogeneous main cluster is found, for at most 5 rounds. Show the user every round: the cluster found, its size, and the verdicts |
-| Not homogeneous | Homoscedastic | Not yet set by the user. Ask the user before choosing a split |
+| Not homogeneous | Homoscedastic | Ask the user how to group the readings. Show each peak and the readings near it, ask which column or condition separates them, then audit each group on its own |
 
 Rules for the cluster loop:
-- Test result (library 0.0.8, pooled 40 W, 350 K group across all angles, 89 readings, at scale 0.1): the loop did not converge in 5 rounds. It removed readings every round (89, 48, 25, 13, 8) and never reached a homogeneous cluster. Do not run it silently. After each round, show the user the cluster and the readings removed, and ask before the next round. If a round removes more than half of the readings, stop and ask the user how to group the data instead.
+- Never run the loop silently. After each round, show the user the cluster and the readings removed, and ask before the next round. If a round would remove more than half of the readings, stop and ask the user how to group the data instead.
 - `varS=True` requires `S='auto'` in the library, so the variable-scale verdict is always taken at the automatic scale.
-- The cluster loop is tested in `scripts/cluster_loop.py`. On a dataset with a main process and a micro-process it removes the micro-process in one round and passes homogeneity in the next. Use `S='auto'` in the loop. The earlier non-convergence on the chapter 27 pooled group came from a manual scale of 0.1, not from the default.
+- The cluster loop is tested in `scripts/cluster_loop.py`. On a dataset with a main process and a micro-process it removes the micro-process in one round and passes homogeneity in the next. Use `S='auto'` in the loop: a small manual scale splits the data into many small clusters, and the loop may then never converge.
 - Each round uses only the readings of the main cluster from the round before. Record the readings removed at each round and the reason.
 - The main cluster of each round must contain at least 4 readings. If a round leaves fewer than 4, stop, warn the user that the cluster is too small to describe the process, and ask how to proceed. Do not run a further round.
 - Stop as soon as a round is homogeneous. If no round is homogeneous after 5 rounds, stop and report the rounds to the user; do not continue.

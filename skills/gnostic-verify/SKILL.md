@@ -20,7 +20,7 @@ Read `references/checklist.md` for the full list of checks.
 2. Confirm the protocol: the agreement tolerance was set before the comparison, the test set was scored once, and no reading was removed without a recorded decision.
 3. Run the analysis script on the same data. Its printed results must match the report.
 4. Check each number in the report against the script output.
-5. Check the verdicts. Every verdict must state its scale parameter, and each scale parameter must be quoted with its own function. Flag any local scale outside 0 to 2.
+5. Check the verdicts. Every verdict must state its scale parameter, and each scale parameter must be quoted with its own function. Flag any local scale outside the practical range 0.1 to 2.
 6. Check the figures. The scedasticity plot appears only when the verdict is heteroscedastic. Library plots use the default style.
 7. Check the classifier weights. They must not come from `model.weights` until the library stores them.
 8. Check the follow-up questions. Each one raised by the analyst review is answered, or marked as open.

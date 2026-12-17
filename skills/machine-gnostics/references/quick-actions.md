@@ -61,7 +61,7 @@ When Stage 9 is reached:
 
 1. Word document (recommended)
 2. PDF
-3. HTML dashboard
+3. HTML page
 4. Explain the verdict first
 
 Choice 4 shows the plain-language summary and then asks again.
