@@ -1,0 +1,22 @@
+{
+  "name": "machinegnostics",
+  "owner": {
+    "name": "Nirmal Parmar",
+    "url": "https://github.com/nirmalparmarphd"
+  },
+  "metadata": {
+    "description": "Machine Gnostics for Claude: robust analysis of small data with the machinegnostics library."
+  },
+  "plugins": [
+    {
+      "name": "machinegnostics",
+      "source": "./",
+      "description": "Run gnostic analyses on your data: data checks, intervals, models beside their classical counterparts, and a report with the script that reproduces it.",
+      "version": "0.1.0",
+      "license": "GPL-3.0-only",
+      "homepage": "https://docs.machinegnostics.com",
+      "repository": "https://github.com/nirmalparmarphd/machinegnostics-claude",
+      "category": "data-science"
+    }
+  ]
+}

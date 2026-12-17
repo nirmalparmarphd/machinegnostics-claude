@@ -35,7 +35,7 @@ The quick look writes no state file and no report, and runs no verifier. It says
 
 The labs of *Machine Gnostics: Small Data, Big Impact* are public at https://github.com/nirmalparmarphd/machinegnostics-book-lab (GPL-3.0). Each chapter has `examples/<chapter>/lab.py`, the output the book prints (`output.txt`), and a Colab notebook in `notebooks/`. Offer:
 
-1. When averages lie, chapter 1 (recommended): Z0 against the mean when one reading is wrong
+1. When averages lie, chapter 1 (recommended): a straight line with one bad reading, least squares against the gnostic fit
 2. Gnostic data tests, chapter 9: homogeneity, scedasticity and outlier groups
 3. Regression, chapter 13: gnostic weights on Anscombe's data
 4. Uncertainty in a pulsating heat pipe, chapter 27: a real small-data case study
