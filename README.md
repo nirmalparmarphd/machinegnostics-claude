@@ -1,3 +1,5 @@
+<p align="center"><img src=".claude-plugin/icon.png" width="120" alt="Machine Gnostics logo"></p>
+
 # Machine Gnostics for Claude
 
 **Robust analysis of small data, by asking Claude.** Attach a file, pick an option, and Claude runs the [`machinegnostics`](https://github.com/MachineGnostics/machinegnostics) library on your readings. It shows you what the gnostic lens says beside the classical statistics, in plain language. The numbers come from a script you can run again yourself.
