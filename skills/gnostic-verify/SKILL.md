@@ -9,7 +9,7 @@ Check the work before it reaches the user. The verifier reads the report, the an
 
 ## Which tier applies
 
-- **Separate verifier.** Run it as a separate agent when the filtered group has fewer than 500 readings, or when the report goes to a decision-maker. The agent sees the report, the script and the data. It does not see the analyst's notes.
+- **Separate verifier.** Run it as a separate agent when the filtered group has fewer than 500 readings, or when the report goes to a decision-maker. The agent sees the report, the script and the data. It does not see the analyst's notes. Use the plugin's `gnostic-verifier` agent where it is available (Claude Code, the desktop Code tab). Where agents do not load (claude.ai and desktop chat), run the checklist yourself as a separate pass: start from the report, the script and the data only, re-run the script, and do not rely on anything worked out earlier in the conversation. Tell the user the check was a separate pass, not a separate agent, and record that in the report.
 - **Report-level check.** For larger groups, run the checks in the report-level list only. Re-compute three to five key numbers from the raw data, and confirm each number in the report appears in the script output.
 
 Read `references/checklist.md` for the full list of checks.

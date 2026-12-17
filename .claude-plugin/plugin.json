@@ -17,5 +17,6 @@
     "homogeneity",
     "mathematical-gnostics"
   ],
-  "repository": "https://github.com/nirmalparmarphd/machinegnostics-claude"
+  "repository": "https://github.com/nirmalparmarphd/machinegnostics-claude",
+  "icon": "./.claude-plugin/icon.png"
 }

@@ -23,23 +23,30 @@ This plugin puts that method one message away, and always reports it **beside** 
 
 ## Install
 
-**Claude Code**
+### Claude app: claude.ai, desktop chat or Cowork
+
+1. Open **[claude.ai/customize/plugins](https://claude.ai/customize/plugins)** (or **Customize → Plugins** in the desktop app).
+2. Click **Add → Add marketplace** and enter `nirmalparmarphd/machinegnostics-claude`.
+3. Install **machinegnostics** from that marketplace.
+
+### Claude Code: terminal, IDE or the desktop Code tab
+
+In a Claude Code session:
 
 ```
 /plugin marketplace add nirmalparmarphd/machinegnostics-claude
 /plugin install machinegnostics@machinegnostics
 ```
 
-On Claude Code 2.1.275 or later you can do it in one step: `/plugin install machinegnostics --marketplace nirmalparmarphd/machinegnostics-claude`.
+On Claude Code 2.1.275 or later you can do it in one step: `/plugin install machinegnostics --marketplace nirmalparmarphd/machinegnostics-claude`. In the desktop Code tab, click **+** next to the prompt box, then **Add plugins**.
 
-**Claude app (desktop or web)**: build the plugin file and install it in Claude:
+### First use
 
-```
-git clone https://github.com/nirmalparmarphd/machinegnostics-claude && cd machinegnostics-claude
-zip -r machinegnostics.plugin .claude-plugin agents skills README.md LICENSE -x "*.DS_Store"
-```
+On first use Claude installs the latest `machinegnostics` release (with `matplotlib`) and runs a short self-test. It tells you what it will install before it installs it. Your data stays where you put it: in your Claude session, or on your machine in Claude Code.
 
-On first use, Claude installs the latest `machinegnostics` release (and `matplotlib`) and runs a smoke test. It tells you what it installs before it does.
+### Updates
+
+New versions arrive through the marketplace. In Claude Code, run `/plugin marketplace update machinegnostics` to fetch the latest.
 
 ## Your first five minutes
 
@@ -90,36 +97,18 @@ At 90° a few low readings pull the mean down to 1.047. Z0, the gnostic typical 
 - The library version and every setting are recorded.
 - Every report ends with a scope note.
 
-## Scripts you can run yourself
+## Reproduce any result yourself
 
-The plugin's numbers come from two scripts. They are delivered with each report, so you can run them again without Claude.
+Every full analysis comes with the Python scripts that produced its numbers, with the exact command line written at the top. Run them on your own machine, without Claude, to check or repeat the analysis:
 
 ```bash
 pip install machinegnostics matplotlib pandas scipy scikit-learn
-
-# Audit: from a raw log to per-process results in one command
-python skills/gnostic-audit/scripts/audit.py --data log.csv --column "TR[K/W]" \
-    --where "Q[W]=40" --where "Te_mean[K]=350" --dedup --group alpha --out audit_out
-
-# Models: gnostic against standard, on the same split, with your tolerance
-python skills/gnostic-ml/scripts/ml_compare.py --data data.csv --task regression --model forest \
-    --x x --y y --test-fraction 0.3 --seed 0 --tolerance 5 --out results
+python analysis_heatpipe.py --data heatpipe.csv --column "TR[K/W]" --group alpha --out audit_out
 ```
 
-`audit.py` writes `audit.json` and, for each group, the library's EGDF plot and the error-bar comparison. `ml_compare.py` writes the scores, the weights, an agreement table and the plots.
+## Always on the latest library
 
-## Built for the latest library
-
-The plugin installs the **latest** `machinegnostics` release. Its smoke test (`skills/gnostic-setup/scripts/verify.py`) also checks the library behaviours the skills depend on, and prints `SAME` or `CHANGED` for each:
-
-```
-[SAME] fit() works in place and returns nothing
-[SAME] regression coefficients come intercept first
-[SAME] LinearRegressor.score fails on held-out readings
-[SAME] classifier weights stay at ones (not stored)
-```
-
-When a new release changes one of these, Claude tests the new behaviour, follows it, and tells you which rule changed. The plugin was tested on version 0.0.8.
+The plugin installs the latest `machinegnostics` release. Each time it starts, it checks that the library still behaves the way the plugin expects. If a new release changes something, Claude tests the new behaviour, follows it, and tells you what changed. The plugin was tested on version 0.0.8.
 
 ## Learn with the book labs
 
@@ -130,6 +119,12 @@ Every chapter of *Machine Gnostics: Small Data, Big Impact* by Nirmal Parmar has
 - **Chapter 13:** regression
 - **Chapters 15–16:** trees, clustering and forecasting
 - **Chapter 27:** the heat pipe case study
+
+## What the plugin installs and downloads
+
+- **Python packages, with your go-ahead:** `machinegnostics` and `matplotlib` on first use. The scripts also use `numpy`, `pandas`, `scipy` and `scikit-learn`. Large packages such as PyTorch are never installed without asking, every time.
+- **Demos only:** the lab script and its expected output from [machinegnostics-book-lab](https://github.com/nirmalparmarphd/machinegnostics-book-lab). The chapter 27 demo also fetches its data from the [heat pipe repository](https://github.com/nirmalparmarphd/machinegnostics-clphp).
+- **Nothing else.** Your data is not sent anywhere by the plugin. The scripts run where Claude runs: in your Claude session, or on your machine in Claude Code.
 
 ## Requirements
 
@@ -143,18 +138,7 @@ Every chapter of *Machine Gnostics: Small Data, Big Impact* by Nirmal Parmar has
 
 This plugin performs the analysis only. It computes gnostic and statistical results from the data you supply. What those results mean for your process, product or decision is for a subject matter expert to judge. The plugin does not replace domain expertise or professional review, particularly in medicine, engineering, finance and other regulated fields.
 
-## Development
-
-```
-.claude-plugin/   plugin.json, marketplace.json
-skills/           nine skills; scripts in skills/*/scripts
-agents/           gnostic-verifier
-docs/             README figure
-```
-
-- Work on `dev`. `main` holds releases.
-- Validate before a release: `claude plugin validate .`
-- The tests are kept on the maintainer's machine, not in the repository. They check that `audit.py` reproduces the chapter 27 lab, and that the demo and recipe labs still print the book's output on the installed library. Re-run them on every library release.
+In claude.ai and desktop chat the final check runs as a separate pass in the same conversation. In Claude Code it runs as a separate agent that never sees the working notes. Either way, every number is re-computed from your data before the report is delivered.
 
 ## Resources and contact
 
