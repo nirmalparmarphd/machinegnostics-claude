@@ -7,17 +7,29 @@ The plugin shows the same status in every place it is used, so each user sees th
 - Name: `analysis_state.json`, in the analysis folder, next to the script and the report.
 - Written by: `${CLAUDE_PLUGIN_ROOT}/skills/machine-gnostics/scripts/status.py`. Do not edit it by hand.
 - Stages are fixed: 0 Setup, 1 Question and decision, 2 Data intake, 3 Clean, 4 Explore, 5 Split, 6 Model, 7 Test once, 8 Verify, 9 Report. Stage 4b (analyst review) is recorded under stage 4.
-- Statuses: `pending`, `active`, `done`, `waiting` (the user must answer), `failed`.
+- Statuses: `pending`, `active`, `done`, `waiting` (the user must answer), `failed`, `skipped` (the path does not use this stage, for example stages 5 to 7 when no model is fitted).
 
 ## When to write it
 
 1. **Stage 0, start:** `status.py init --state analysis_state.json --question "<decision in one sentence>" --library-version <version>`.
 2. **Each stage start and end:** `status.py event --stage <n> --status active|done --text "<what happened, with the numbers>"`. Add `--next-step "<one sentence>"` when the next action is clear.
 3. **When a decision is needed:** `status.py decide --key <key> --question "<question>" --option "<first, recommended>" --option "<second>"`, then show the card (below).
+   For a question with a typed answer (a follow-up question from stage 4b, the tolerance, the test fraction and seed), use `decide` with no `--option`. It appears on the card and the dashboard as "type your answer".
 4. **When the user answers:** `status.py choose --key <key> --choice "<the answer, exactly as an option>"`.
 5. **At the verdict and the end:** `status.py event --stage 9 --status done --verdict "<verdict in one sentence>"`.
 
 Every event text carries the numbers it reports, for example "14 readings after filter Q=40, Te=350, alpha=0".
+
+## The dashboard
+
+One page, the same layout for every user: the question waiting for an answer, the next step, a map of the ten stages (each with a one-line explanation), the data, the results so far, the error-bar plots, the choices made, recent activity, and a glossary of every term on the page. It is written from the state file and `audit.json`, never by hand, so it cannot disagree with the report.
+
+`status.py html --state analysis_state.json` writes `dashboard.html` next to the state file (it finds `audit.json` there; pass `--audit` otherwise).
+
+- **When:** after the audit (stage 4) and at every later stage change or decision. Before the audit it has no results to show, so the card alone is enough.
+- **claude.ai, desktop chat, Cowork:** show `dashboard.html` to the user as a page they can open beside the chat, and refresh it at each update. Say one line about what changed.
+- **Claude Code:** write the file, then print the text card, which ends with the dashboard path. On the first write, offer to open it: `open dashboard.html` (macOS), `xdg-open dashboard.html` (Linux), `start dashboard.html` (Windows). Run the command only when the user agrees.
+- The page shows the state; it takes no input. Answers are given in the chat, with the buttons or the numbered list.
 
 ## What the user sees in the online chat
 
