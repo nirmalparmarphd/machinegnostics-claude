@@ -46,6 +46,7 @@ Every fit uses `S = 'auto'`. Fixed scale values are optional zoom views, used on
 - Documentation with code examples: https://docs.machinegnostics.com
 - Tutorials: https://github.com/MachineGnostics/machinegnostics/tree/main/tutorials
 - Library source: https://github.com/MachineGnostics/machinegnostics
+- Book labs (one per chapter, runnable in Colab): https://github.com/nirmalparmarphd/machinegnostics-book-lab
 - Contact for questions the plugin does not cover: info@machinegnostics.com
 
 ## Scope

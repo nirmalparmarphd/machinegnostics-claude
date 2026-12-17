@@ -31,7 +31,7 @@ Each entry gives a plain meaning and the library entry point. Confirm names agai
 - The OSSConf 2026 paper on Machine Gnostics, which is public. Cite it for the overview and the architecture.
 - The library documentation at docs.machinegnostics.com, which is public. Cite it for usage.
 - Pavel Kovanic's *Mathematical Gnostics*, the public foundation text. Cite it for the mathematical basis.
-- The unpublished book by Nirmal Parmar. Do not cite it in the public plugin until it is published. Its chapter numbers may be used only in internal notes.
+- The book labs of *Machine Gnostics: Small Data, Big Impact* by Nirmal Parmar, public at https://github.com/nirmalparmarphd/machinegnostics-book-lab. Cite a chapter's lab or notebook by its link when a worked example helps. Do not quote the book's text until the book is published.
 
 ## Questions to ask the user
 
