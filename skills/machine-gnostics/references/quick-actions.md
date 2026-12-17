@@ -25,11 +25,11 @@ For a user who wants to see what the gnostic lens says before committing to a fu
 
 1. Ask the user to attach the file. Run `gnostic-setup` if it has not run.
 2. Ask one card, at most two questions: which column holds the readings, and which column (if any) identifies the process or group. Skip a question the file answers on its own.
-3. Run `gnostic-audit/scripts/audit.py` with those columns.
+3. Run `gnostic-audit/scripts/audit.py` with those columns. Then record it with `status.py`: `init`, stages 0, 2 and 4 as `done`, and `--next-step "Full analysis with a report"`, and write the dashboard (`status.py html`). Show the dashboard as in `status-and-decisions.md`: its stage map shows the user the way forward.
 4. Reply with the plain-language summary (see the manager's Stage 9), the error-bar plot, and a short table: readings, mean and 95% CI of the mean, Z0, the tolerance and typical data intervals, one process or not. Define each term the first time it is used.
 5. Offer: Full analysis with a report (recommended); Look at another column; Explain a result in plain words.
 
-The quick look writes no state file and no report, and runs no verifier. It says so in one line: "This is a quick look. A full analysis adds the data checks, a report and an independent verification."
+The quick look writes no report and runs no verifier. It says so in one line: "This is a quick look. A full analysis adds the data checks, a report and an independent verification."
 
 ## Demo: the book labs
 

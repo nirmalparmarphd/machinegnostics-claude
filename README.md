@@ -6,7 +6,7 @@
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 ![Library](https://img.shields.io/badge/machinegnostics-latest%20(tested%200.0.8)-009688)
-![Version](https://img.shields.io/badge/plugin-0.1.0-144C62)
+![Version](https://img.shields.io/badge/plugin-0.2.0-144C62)
 
 ---
 
@@ -114,6 +114,8 @@ Say *"Machine Gnostics"* or ask about your data, and Claude offers four choices:
 | **4. Compare gnostic with statistics** | Both lenses on the same data, with an agreement tolerance you set before seeing any result. |
 
 In the Claude app the choices are buttons. In Claude Code you reply with a number.
+
+**A dashboard follows along.** From the first results on, Claude keeps one page up to date: the question waiting for your answer, a map of the ten stages with what each one does, your data, the results so far, the plots, your choices, and a glossary of every term. In the Claude app it opens beside the chat. In Claude Code it is `dashboard.html`, which Claude offers to open in your browser. You still answer in the chat.
 
 ## What a quick look gives you
 
